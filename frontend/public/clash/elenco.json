@@ -1,6 +1,38 @@
 {
  "clash": [
   {
+   "id": "informatica-tv-bari",
+   "titolo": "Informatica",
+   "tipo": "triennale",
+   "uscito": "2026-11-28T13:55:06+0000",
+   "a": {
+    "nome": "Tor Vergata",
+    "ateneo": "70027",
+    "corso": "0580206203100001"
+   },
+   "b": {
+    "nome": "Bari",
+    "ateneo": "70002",
+    "corso": "0720106203100010"
+   }
+  },
+  {
+   "id": "ingegneria-elettronica-magistrale",
+   "titolo": "Elettronica magistrale",
+   "tipo": "magistrale",
+   "uscito": "2026-11-28T12:27:02+0000",
+   "a": {
+    "nome": "Unical",
+    "ateneo": "70005",
+    "corso": "0780107303000001"
+   },
+   "b": {
+    "nome": "PoliTo",
+    "ateneo": "70032",
+    "corso": "0010207303000001"
+   }
+  },
+  {
    "id": "comunicazione-bologna",
    "titolo": "Comunicazione",
    "tipo": "triennale",
