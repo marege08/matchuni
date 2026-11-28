@@ -1,6 +1,454 @@
 {
  "clash": [
   {
+   "id": "comunicazione-bologna",
+   "titolo": "Comunicazione",
+   "tipo": "triennale",
+   "uscito": "2026-11-27T11:00:05+0000",
+   "a": {
+    "nome": "Bologna",
+    "ateneo": "70003",
+    "corso": "0370106202000001"
+   },
+   "b": {
+    "nome": "Sapienza",
+    "ateneo": "70026",
+    "corso": "0580106202000002"
+   }
+  },
+  {
+   "id": "ingegneria-informatica-pisa-polito",
+   "titolo": "Ingegneria informatica",
+   "tipo": "triennale",
+   "uscito": "2026-11-27T10:30:07+0000",
+   "a": {
+    "nome": "Pisa",
+    "ateneo": "70024",
+    "corso": "0500106200800003"
+   },
+   "b": {
+    "nome": "PoliTo",
+    "ateneo": "70032",
+    "corso": "0010206200800013"
+   }
+  },
+  {
+   "id": "fisica-toscana",
+   "titolo": "Fisica",
+   "tipo": "triennale",
+   "uscito": "2026-11-27T09:41:03+0000",
+   "a": {
+    "nome": "Firenze",
+    "ateneo": "70010",
+    "corso": "0480106203000003"
+   },
+   "b": {
+    "nome": "Pisa",
+    "ateneo": "70024",
+    "corso": "0500106203000002"
+   }
+  },
+  {
+   "id": "economia-toscana",
+   "titolo": "Economia aziendale",
+   "tipo": "triennale",
+   "uscito": "2026-11-26T15:00:07+0000",
+   "a": {
+    "nome": "Firenze",
+    "ateneo": "70010",
+    "corso": "0480106201800001"
+   },
+   "b": {
+    "nome": "Pisa",
+    "ateneo": "70024",
+    "corso": "0500106201800004"
+   }
+  },
+  {
+   "id": "ingegneria-aerospaziale-roma-napoli",
+   "titolo": "Ingegneria aerospaziale",
+   "tipo": "triennale",
+   "uscito": "2026-11-25T12:30:57+0000",
+   "a": {
+    "nome": "Sapienza",
+    "ateneo": "70026",
+    "corso": "0580106200900003"
+   },
+   "b": {
+    "nome": "Federico II",
+    "ateneo": "70018",
+    "corso": "0630106200900006"
+   }
+  },
+  {
+   "id": "ingegneria-navale",
+   "titolo": "Ingegneria navale",
+   "tipo": "triennale",
+   "uscito": "2026-11-25T12:17:00+0000",
+   "a": {
+    "nome": "Genova",
+    "ateneo": "70011",
+    "corso": "0100106200900007"
+   },
+   "b": {
+    "nome": "Trieste",
+    "ateneo": "70033",
+    "corso": "0320106200900001"
+   }
+  },
+  {
+   "id": "fisica-roma-tre",
+   "titolo": "Fisica",
+   "tipo": "triennale",
+   "uscito": "2026-11-24T16:00:59+0000",
+   "a": {
+    "nome": "Roma Tre",
+    "ateneo": "70117",
+    "corso": "0580706203000001"
+   },
+   "b": {
+    "nome": "Sapienza",
+    "ateneo": "70026",
+    "corso": "0580106203000001"
+   }
+  },
+  {
+   "id": "ingegneria-chimica-roma-bologna",
+   "titolo": "Ingegneria chimica",
+   "tipo": "triennale",
+   "uscito": "2026-11-24T15:57:43+0000",
+   "a": {
+    "nome": "Sapienza",
+    "ateneo": "70026",
+    "corso": "0580106200900001"
+   },
+   "b": {
+    "nome": "Bologna",
+    "ateneo": "70003",
+    "corso": "0370106200900001"
+   }
+  },
+  {
+   "id": "ingegneria-meccanica-genova-pisa",
+   "titolo": "Ingegneria meccanica",
+   "tipo": "triennale",
+   "uscito": "2026-11-24T15:52:20+0000",
+   "a": {
+    "nome": "Genova",
+    "ateneo": "70011",
+    "corso": "0100106200900003"
+   },
+   "b": {
+    "nome": "Pisa",
+    "ateneo": "70024",
+    "corso": "0500106200900011"
+   }
+  },
+  {
+   "id": "radiologia-roma-bologna",
+   "titolo": "Tecniche di radiologia",
+   "tipo": "triennale",
+   "uscito": "2026-11-23T14:08:17+0000",
+   "a": {
+    "nome": "Sapienza",
+    "ateneo": "70026",
+    "corso": "0580106204800005"
+   },
+   "b": {
+    "nome": "Bologna",
+    "ateneo": "70003",
+    "corso": "0370106204800007"
+   }
+  },
+  {
+   "id": "ingegneria-gestionale-sapienza-polito",
+   "titolo": "Gestionale magistrale",
+   "tipo": "magistrale",
+   "uscito": "2026-11-23T10:43:25+0000",
+   "a": {
+    "nome": "Sapienza",
+    "ateneo": "70026",
+    "corso": "0580107303200001"
+   },
+   "b": {
+    "nome": "PoliTo",
+    "ateneo": "70032",
+    "corso": "0010207303200001"
+   }
+  },
+  {
+   "id": "architettura-genova-polito",
+   "titolo": "Architettura",
+   "tipo": "triennale",
+   "uscito": "2026-11-22T15:48:14+0000",
+   "a": {
+    "nome": "Genova",
+    "ateneo": "70011",
+    "corso": "0100106201700001"
+   },
+   "b": {
+    "nome": "PoliTo",
+    "ateneo": "70032",
+    "corso": "0010206201700001"
+   }
+  },
+  {
+   "id": "infermieristica-roma",
+   "titolo": "Infermieristica",
+   "tipo": "triennale",
+   "uscito": "2026-11-21T14:57:59+0000",
+   "a": {
+    "nome": "Sapienza",
+    "ateneo": "70026",
+    "corso": "0580106204600013"
+   },
+   "b": {
+    "nome": "Tor Vergata",
+    "ateneo": "70027",
+    "corso": "0580206204600001"
+   }
+  },
+  {
+   "id": "ingegneria-elettrica-poli",
+   "titolo": "Ingegneria elettrica",
+   "tipo": "triennale",
+   "uscito": "2026-11-21T09:36:49+0000",
+   "a": {
+    "nome": "PoliTo",
+    "ateneo": "70032",
+    "corso": "0010206200900016"
+   },
+   "b": {
+    "nome": "Poliba",
+    "ateneo": "70048",
+    "corso": "0720206200900004"
+   }
+  },
+  {
+   "id": "lettere-roma",
+   "titolo": "Lettere",
+   "tipo": "triennale",
+   "uscito": "2026-11-20T15:02:14+0000",
+   "a": {
+    "nome": "Tor Vergata",
+    "ateneo": "70027",
+    "corso": "0580206201000001"
+   },
+   "b": {
+    "nome": "Sapienza",
+    "ateneo": "70026",
+    "corso": "0580106201000004"
+   }
+  },
+  {
+   "id": "odontoiatria-milano",
+   "titolo": "Odontoiatria",
+   "tipo": "ciclo unico",
+   "uscito": "2026-11-20T12:06:06+0000",
+   "a": {
+    "nome": "Bicocca",
+    "ateneo": "70132",
+    "corso": "0150907304700002"
+   },
+   "b": {
+    "nome": "Statale",
+    "ateneo": "70015",
+    "corso": "0150107304700002"
+   }
+  },
+  {
+   "id": "informatica-toscana",
+   "titolo": "Informatica",
+   "tipo": "triennale",
+   "uscito": "2026-11-19T15:12:55+0000",
+   "a": {
+    "nome": "Pisa",
+    "ateneo": "70024",
+    "corso": "0500106203100002"
+   },
+   "b": {
+    "nome": "Firenze",
+    "ateneo": "70010",
+    "corso": "0480106203100002"
+   }
+  },
+  {
+   "id": "psicologia-roma",
+   "titolo": "Psicologia",
+   "tipo": "triennale",
+   "uscito": "2026-11-19T11:29:01+0000",
+   "a": {
+    "nome": "Sapienza",
+    "ateneo": "70026",
+    "corso": "0580106202400011"
+   },
+   "b": {
+    "nome": "Tor Vergata",
+    "ateneo": "70027",
+    "corso": "0580206202400001"
+   }
+  },
+  {
+   "id": "architettura-polito-poliba",
+   "titolo": "Architettura",
+   "tipo": "magistrale contro ciclo unico",
+   "uscito": "2026-11-19T09:29:31+0000",
+   "a": {
+    "nome": "PoliTo",
+    "ateneo": "70032",
+    "corso": "0010207300500001"
+   },
+   "b": {
+    "nome": "Poliba",
+    "ateneo": "70048",
+    "corso": "0720207311900001"
+   }
+  },
+  {
+   "id": "comunicazione-messina",
+   "titolo": "Comunicazione",
+   "tipo": "triennale",
+   "uscito": "2026-11-18T12:23:12+0000",
+   "a": {
+    "nome": "Messina",
+    "ateneo": "70014",
+    "corso": "0830106202000003"
+   },
+   "b": {
+    "nome": "Sapienza",
+    "ateneo": "70026",
+    "corso": "0580106202000002"
+   }
+  },
+  {
+   "id": "educazione-roma",
+   "titolo": "Scienze dell'educazione",
+   "tipo": "triennale",
+   "uscito": "2026-11-18T12:00:47+0000",
+   "a": {
+    "nome": "Sapienza",
+    "ateneo": "70026",
+    "corso": "0580106201900001"
+   },
+   "b": {
+    "nome": "Tor Vergata",
+    "ateneo": "70027",
+    "corso": "0580206201900002"
+   }
+  },
+  {
+   "id": "ingegneria-meccanica-roma-tv",
+   "titolo": "Ingegneria meccanica",
+   "tipo": "triennale",
+   "uscito": "2026-11-18T10:15:50+0000",
+   "a": {
+    "nome": "Sapienza",
+    "ateneo": "70026",
+    "corso": "0580106200900012"
+   },
+   "b": {
+    "nome": "Tor Vergata",
+    "ateneo": "70027",
+    "corso": "0580206200900007"
+   }
+  },
+  {
+   "id": "economia-roma-tre",
+   "titolo": "Scienze economiche",
+   "tipo": "triennale",
+   "uscito": "2026-11-17T11:50:29+0000",
+   "a": {
+    "nome": "Sapienza",
+    "ateneo": "70026",
+    "corso": "0580106203300002"
+   },
+   "b": {
+    "nome": "Roma Tre",
+    "ateneo": "70117",
+    "corso": "0580706203300003"
+   }
+  },
+  {
+   "id": "ingegneria-aerospaziale-poli",
+   "titolo": "Ingegneria aerospaziale",
+   "tipo": "triennale",
+   "uscito": "2026-11-17T11:34:19+0000",
+   "a": {
+    "nome": "PoliTo",
+    "ateneo": "70032",
+    "corso": "0010206200900010"
+   },
+   "b": {
+    "nome": "Poliba",
+    "ateneo": "70048",
+    "corso": "0720206200800003"
+   }
+  },
+  {
+   "id": "ingegneria-elettronica-pisa-polito",
+   "titolo": "Ingegneria elettronica",
+   "tipo": "triennale",
+   "uscito": "2026-11-16T15:48:30+0000",
+   "a": {
+    "nome": "Pisa",
+    "ateneo": "70024",
+    "corso": "0500106200800004"
+   },
+   "b": {
+    "nome": "PoliTo",
+    "ateneo": "70032",
+    "corso": "0010206200800008"
+   }
+  },
+  {
+   "id": "fisica-roma",
+   "titolo": "Fisica",
+   "tipo": "triennale",
+   "uscito": "2026-11-16T14:01:13+0000",
+   "a": {
+    "nome": "Sapienza",
+    "ateneo": "70026",
+    "corso": "0580106203000001"
+   },
+   "b": {
+    "nome": "Tor Vergata",
+    "ateneo": "70027",
+    "corso": "0580206203000001"
+   }
+  },
+  {
+   "id": "architettura-roma",
+   "titolo": "Architettura",
+   "tipo": "triennale",
+   "uscito": "2026-11-16T11:24:42+0000",
+   "a": {
+    "nome": "Sapienza",
+    "ateneo": "70026",
+    "corso": "0580106201700004"
+   },
+   "b": {
+    "nome": "Roma Tre",
+    "ateneo": "70117",
+    "corso": "0580706201700002"
+   }
+  },
+  {
+   "id": "ingegneria-civile-bologna-roma",
+   "titolo": "Ingegneria civile",
+   "tipo": "triennale",
+   "uscito": "2026-11-16T09:56:42+0000",
+   "a": {
+    "nome": "Bologna",
+    "ateneo": "70003",
+    "corso": "0370106200700001"
+   },
+   "b": {
+    "nome": "Sapienza",
+    "ateneo": "70026",
+    "corso": "0580106200700003"
+   }
+  },
+  {
    "id": "ingegneria-gestionale-roma",
    "titolo": "Ingegneria gestionale",
    "tipo": "triennale",
