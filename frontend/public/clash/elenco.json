@@ -81,6 +81,22 @@
    }
   },
   {
+   "id": "economia-magistrale-siena-firenze",
+   "titolo": "Economia aziendale magistrale",
+   "tipo": "magistrale",
+   "uscito": "2026-11-25T12:24:43+0000",
+   "a": {
+    "nome": "Siena",
+    "ateneo": "70030",
+    "corso": "0520107307800010"
+   },
+   "b": {
+    "nome": "Firenze",
+    "ateneo": "70010",
+    "corso": "0480107307800001"
+   }
+  },
+  {
    "id": "ingegneria-navale",
    "titolo": "Ingegneria navale",
    "tipo": "triennale",
