@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="it" data-modo="base">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<!-- The phone's browser bar takes the page background (app.js keeps it in
+     step when the theme is picked with the header button). -->
+<meta name="theme-color" content="#eef0f3" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#0a0d14" media="(prefers-color-scheme: dark)" />
+<title>MatchUni · Lavoro e stipendi dopo la laurea, ateneo per ateneo</title>
+<meta name="description" content="Confronta 78 atenei e 5.461 corsi con i dati ufficiali AlmaLaurea: quanti lavorano, quanto guadagnano, quanto si aspetta il primo lavoro. Gratis." />
+<!-- The official address, so search engines do not count the github.io copy
+     as a second site; and the preview shown when the link is shared. -->
+<link rel="canonical" href="https://matchuni.it/confronta/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="MatchUni" />
+<meta property="og:title" content="MatchUni · Lavoro e stipendi dopo la laurea, ateneo per ateneo" />
+<meta property="og:description" content="Confronta 78 atenei e 5.461 corsi con i dati ufficiali AlmaLaurea: quanti lavorano, quanto guadagnano, quanto si aspetta il primo lavoro. Gratis." />
+<meta property="og:url" content="https://matchuni.it/confronta/" />
+<meta property="og:locale" content="it_IT" />
+<meta property="og:image" content="https://matchuni.it/share.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400..800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../style.css" />
+<!-- The theme chosen with the header button is applied before the first
+     paint, so a dark page never flashes white. Storage can be unavailable;
+     the theme then simply follows the system. -->
+<script>
+  try {
+    const tema = localStorage.getItem('almalaurea-tema');
+    if (tema === 'chiaro' || tema === 'scuro') document.documentElement.dataset.tema = tema;
+  } catch { /* Storage is optional. */ }
+</script>
+<!-- sql.js is loaded via CDN, so no bundler is required. Version 1.14.0 is
+     pinned; the external library is updated manually when needed, not at runtime. -->
+<script src="https://cdn.jsdelivr.net/npm/sql.js@1.14.0/dist/sql-wasm.js"></script>
+</head>
+<body>
+
+<!-- For keyboard users: invisible until focused, it skips the header. -->
+<a class="salta" href="#contenuto">Vai al confronto</a>
+
+<!-- The header is a bar floating above the page. The comparison is the only
+     view, so the navigation holds just the AI and Feedback; on a phone
+     Feedback becomes a round button in the bottom right corner (style.css). -->
+<header class="testata">
+  <div class="testata-barra">
+    <div class="marchio">
+      <h1>MatchUni</h1>
+      <p>Confronta i dati dei laureati · Dati ufficiali AlmaLaurea 2025</p>
+    </div>
+    <nav class="navigazione" aria-label="Strumenti">
+      <button id="apri-ai" class="voce-nav" type="button" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>
+        <span>Chiedi all'AI</span>
+      </button>
+      <!-- The site has no server: feedback is a mail to the project address.
+           On a phone it is the only tool left, since the AI needs a local
+           model or an API key that a phone almost never has. -->
+      <a id="feedback" class="voce-nav" href="mailto:info@matchuni.it?subject=Feedback%20su%20MatchUni"
+        title="Scrivi a info@matchuni.it">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/></svg>
+        <span>Feedback</span>
+      </a>
+    </nav>
+    <!-- Base shows a 0-10 score per question; Completa shows the published
+         values, the question filters and the full table. -->
+    <div class="modo">
+      <span id="etichetta-base" class="modo-etichetta" data-attiva="true">Base</span>
+      <button id="modo" class="interruttore" type="button" role="switch" aria-checked="false"
+        aria-labelledby="etichetta-completa"></button>
+      <span id="etichetta-completa" class="modo-etichetta" data-attiva="false">Completa</span>
+    </div>
+    <button id="tema" class="btn-tema" type="button" aria-label="Passa al tema scuro">
+      <svg class="sole" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <svg class="luna" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="contenuto" class="contenitore" tabindex="-1">
+
+  <section id="stato-caricamento" class="banda-stato" role="status" aria-live="polite">
+    Caricamento dati in corso…
+  </section>
+
+  <div id="area-app" class="nascosto">
+    <div id="clash-benvenuto" class="clash-striscia" hidden>
+      <p>Progetto indipendente di uno studente, dati ufficiali AlmaLaurea. <a id="clash-chi-siamo" href="#dlg-benvenuto">Chi siamo</a></p>
+      <button id="clash-chiudi" type="button" aria-label="Chiudi la presentazione">×</button>
+    </div>
+    <p id="clash-esempio" class="clash-avviso" hidden></p>
+
+    <div id="vista-confronto">
+
+    <section class="sezione">
+      <p class="guida"><strong>Scegli cosa confrontare:</strong> un ateneo, un'area
+        o un corso per ogni colonna. Ne aggiungi altre col +.</p>
+      <!-- On a phone each column is a round token with its short label;
+           touching one opens its fields in a pop-up (#dlg-colonna). app.js
+           draws the tokens on every redraw; style.css shows them only on a
+           phone, and the column boxes below only on a wider screen. -->
+      <div id="gettoni" class="gettoni" role="group" aria-label="Cosa stai confrontando"></div>
+      <div class="colonne-riga">
+        <div id="colonne-schede" class="colonne-schede"></div>
+        <button id="btn-aggiungi-colonna" type="button" class="aggiungi"
+          aria-label="Aggiungi colonna" title="Aggiungi colonna"><span aria-hidden="true">+</span></button>
+      </div>
+      <p id="ai-esito" class="ai-esito nascosto" aria-live="polite"></p>
+      <!-- Warnings about the comparison as a whole (mixed degree types, small
+           samples). Hidden when there is nothing to say; app.js fills it. -->
+      <details id="avvisi" class="avvisi nascosto">
+        <summary id="avvisi-titolo"></summary>
+        <ul id="avvisi-lista"></ul>
+      </details>
+    </section>
+
+    <!-- Base view: a 0-10 score per key question (js/voto.js). app.js fills
+         the rows on every redraw, from the same data as the table. -->
+    <section class="sezione solo-base" aria-labelledby="titolo-voti">
+      <h2 id="titolo-voti">Numeri</h2>
+      <!-- Columns with too few respondents for a score, one line each,
+           instead of the same reason in every row (app.js, renderSenzaVoti). -->
+      <div id="voti-senza" class="voti-senza nascosto"></div>
+      <div id="griglia-voti" class="voti"></div>
+      <p id="paragone-voti" class="nota"></p>
+      <details class="come-voto">
+        <summary>Come si calcola il voto?</summary>
+        <ul>
+          <li><strong>È una posizione, non un giudizio.</strong> «Meglio di 7 su 10»
+            vuol dire che, messi in fila i termini di paragone, questo ne batte 7
+            su 10. Il voto è esattamente quella frase.</li>
+          <li><strong>Il lavoro è a un anno dalla laurea.</strong> Occupazione, stipendio,
+            tempo per il primo lavoro ed efficacia vengono dall'intervista che
+            AlmaLaurea fa un anno dopo la laurea: dicono com'è il primo anno, non
+            tutta la carriera.</li>
+          <li><strong>Si confronta con chi è simile.</strong> Un ateneo con gli altri
+            atenei, un'area con le altre aree, un corso con i corsi del suo tipo
+            (triennali, magistrali o a ciclo unico) delle aree presenti nel
+            confronto. Tutti con almeno 40 risposte, le magistrali con almeno 15.</li>
+          <li><strong>A volte il voto non c'è, apposta.</strong> Sotto le 40 risposte i
+            numeri cambiano troppo da un anno all'altro; quando quasi tutti sono
+            uguali, un voto ingrandirebbe differenze che non esistono.</li>
+          <li><strong>Le magistrali hanno il voto da 15 risposte.</strong> Hanno meno
+            laureati e alcune sono molto di nicchia: fra 15 e 40 risposte il voto c'è,
+            ma sopra i voti un avviso dice che le risposte sono poche.</li>
+          <li><strong>Per i corsi triennali conta chi lavora o studia ancora.</strong>
+            Chi dopo la triennale si iscrive alla magistrale risulta «non occupato»,
+            e non è un esito cattivo.</li>
+          <li><strong>Nessun numero inventato.</strong> I valori sono quelli ufficiali
+            AlmaLaurea; il voto dice solo dove stanno.</li>
+        </ul>
+      </details>
+    </section>
+
+    <!-- Key questions for the columns above, on fixed scales. app.js fills
+         the rows from js/indicatori-chiave.js on every redraw of the table. -->
+    <section class="sezione solo-completa" aria-labelledby="titolo-sintesi">
+      <h2 id="titolo-sintesi">Numeri</h2>
+      <div id="griglia-sintesi" class="righe"></div>
+      <p id="nota-sintesi" class="nota"></p>
+    </section>
+
+    <section class="sezione filtri solo-completa">
+      <h2>Campi</h2>
+      <p class="sotto">Le principali sono già scelte. Apri un gruppo per aggiungerne altre.</p>
+      <div class="opzioni">
+        <!-- Selector for the definition of "occupato". It remains hidden until
+             the application finds at least two definitions in the database; the
+             options are read from the data and generated dynamically. -->
+        <div id="riquadro-definizione" class="riquadro-definizione nascosto">
+          <select id="sel-definizione" aria-label="Definizione di «occupato»"></select>
+        </div>
+        <button id="btn-principali" class="link" type="button">Solo le principali</button>
+        <button id="btn-tutte" class="link" type="button">Tutte</button>
+        <span id="conta-domande" class="conta"></span>
+      </div>
+      <p id="nota-definizione" class="nota-definizione"></p>
+      <div id="accordion-filtri" class="accordion"></div>
+    </section>
+
+    <div id="azione-confronta" class="azione solo-completa">
+      <button id="btn-confronta" class="btn-pri btn-grande" type="button">Confronta</button>
+    </div>
+
+    <section id="risultato" class="sezione nascosto solo-completa" aria-labelledby="titolo-tabella">
+      <div class="testa-tabella">
+        <h2 id="titolo-tabella">Tabella completa</h2>
+        <!-- Writes the table on screen to a real .xlsx (js/esporta-xlsx.js).
+             Icon only, like the table utilities of Carbon and SAP Fiori: the
+             name lives in aria-label and in the tooltip. -->
+        <button id="btn-excel" class="btn-icona" type="button"
+          aria-label="Scarica in Excel (.xlsx)" title="Scarica in Excel (.xlsx)">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
+        </button>
+      </div>
+      <p class="sotto">Ogni domanda scelta sopra, colonna per colonna.</p>
+      <div class="scroll-tabella">
+        <table id="tabella-dati">
+          <thead id="tabella-head"></thead>
+          <tbody id="tabella-body"></tbody>
+        </table>
+      </div>
+      <!-- Legend for the small-sample marker. It remains hidden until at least
+           one cell below the threshold appears in the table; app.js writes the
+           text, including the threshold. -->
+      <p id="legenda-campione" class="nota nascosto"></p>
+      <p class="nota">
+        In grassetto il valore più alto di ogni riga, che non vuol dire
+        «migliore»: sui tempi per il primo lavoro, per esempio, conta il più basso.
+      </p>
+    </section>
+
+    </div>
+
+  </div>
+
+  <section id="area-errore" class="banda-errore nascosto" role="alert"></section>
+
+</main>
+
+<!-- Text on the left, links on the right; on a phone the links go below.
+     The licence sentence is the condition for using the data: keep it as is. -->
+<footer class="contenitore piede">
+  <div class="piede-testo">
+    <p>
+      Dati ufficiali <a href="https://www2.almalaurea.it/" target="_blank" rel="noopener">AlmaLaurea</a>
+      2025 (Profilo dei laureati e Condizione occupazionale): nessun valore è
+      stimato. Riproduzione a fini non commerciali con citazione della fonte.
+    </p>
+    <p class="nota-piccola">
+      Progetto indipendente di uno studente, non affiliato ad AlmaLaurea · Visite contate in
+      forma anonima con <a href="https://www.goatcounter.com/" target="_blank" rel="noopener">GoatCounter</a>,
+      senza cookie.
+    </p>
+  </div>
+  <p class="piede-link">
+    <a id="piede-chi-siamo" href="#dlg-benvenuto">Chi siamo</a>
+    <a href="https://github.com/marege08/matchuni" target="_blank" rel="noopener">GitHub</a>
+    <a href="mailto:info@matchuni.it?subject=Feedback%20su%20MatchUni">info@matchuni.it</a>
+  </p>
+</footer>
+
+<!-- Welcome note, opened from «Chi siamo» in the first-visit strip or in the
+     footer (app.js). -->
+<dialog id="dlg-benvenuto" class="dlg-ai dlg-benvenuto" aria-labelledby="benvenuto-titolo">
+  <div class="dlg-corpo">
+    <div class="benvenuto">
+      <h3 id="benvenuto-titolo">Benvenuto su MatchUni</h3>
+      <p>
+        MatchUni è un progetto indipendente, fatto da uno studente e non
+        affiliato ad AlmaLaurea. È ancora in costruzione, e ogni consiglio lo
+        migliora davvero: se qualcosa non torna o ti manca, scrivi a
+        <a href="mailto:info@matchuni.it?subject=Feedback%20su%20MatchUni">info@matchuni.it</a>
+        o usa il tasto Feedback. Grazie a chi l'ha già fatto.
+      </p>
+    </div>
+    <div class="dlg-piede">
+      <button id="inizia" class="btn-pri" type="button" autofocus>Inizia a confrontare</button>
+    </div>
+  </div>
+</dialog>
+
+<!-- One column's fields on a phone. app.js moves the column box in here when
+     its token is touched and puts it back on close, so the fields and their
+     handlers are the same ones the wide layout shows. -->
+<dialog id="dlg-colonna" class="dlg-ai dlg-colonna" aria-label="Scegli cosa confrontare">
+  <div class="dlg-corpo">
+    <div id="dlg-colonna-corpo"></div>
+    <div class="dlg-piede">
+      <button id="fatto-colonna" class="btn-pri" type="button">Fatto</button>
+    </div>
+  </div>
+</dialog>
+
+<!-- AI layer, in a dialog opened from the header. Every control keeps the id
+     app.js reads; the dialog only changes where they live. -->
+<dialog id="dlg-ai" class="dlg-ai" aria-labelledby="ai-titolo">
+  <button id="chiudi-ai" class="togli dlg-chiudi" type="button" aria-label="Chiudi">×</button>
+  <div class="dlg-corpo">
+    <div class="ai-vuoto">
+      <div class="ai-scintilla" aria-hidden="true">✦</div>
+      <h3 id="ai-titolo">Chiedi all'AI</h3>
+      <p>
+        Scrivi cosa vuoi confrontare: un'AI a tua scelta, anche locale sul tuo
+        computer, imposta colonne e domande per te.
+      </p>
+    </div>
+
+    <div class="ai-suggerimenti">
+      <p class="ai-suggerimenti-titolo">Prova con</p>
+      <div>
+        <button class="ai-suggerimento" type="button">Confronta l'occupazione di Bologna, Padova e Roma Sapienza</button>
+        <button class="ai-suggerimento" type="button">Quale area disciplinare guadagna di più dopo la laurea?</button>
+      </div>
+    </div>
+
+    <div class="ai-richiesta">
+      <textarea id="ai-frase" rows="2" aria-label="Cosa vuoi confrontare"
+        placeholder="Es. Confronta le prospettive di lavoro tra ingegneria informatica ed economia…"></textarea>
+      <button id="ai-invia" class="ai-invia" type="button" aria-label="Chiedi">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12 20 4l-4 16-4-7-8-1Z"/><path d="m12 13 8-9"/></svg>
+      </button>
+    </div>
+    <p class="ai-garanzia">
+      I numeri restano quelli ufficiali AlmaLaurea: l'AI sceglie <em>cosa</em>
+      mostrare, mai <em>quanto</em> vale.
+    </p>
+    <p id="ai-stato" class="ai-stato" aria-live="polite"></p>
+
+    <details class="ai-connessione">
+      <summary>Collega la tua AI, anche locale</summary>
+      <div class="ai-config">
+        <div class="campo-ai">
+          <select id="ai-preset" aria-label="Preset">
+            <option value="">—</option>
+            <option value="ollama">Ollama (locale)</option>
+            <option value="lmstudio">LM Studio (locale)</option>
+            <option value="openai">OpenAI</option>
+            <option value="anthropic">Anthropic</option>
+          </select>
+        </div>
+        <div class="campo-ai">
+          <select id="ai-forma" aria-label="Forma API">
+            <option value="openai">OpenAI-compatibile</option>
+            <option value="anthropic">Anthropic</option>
+          </select>
+        </div>
+        <label>URL di base
+          <input id="ai-baseurl" name="ai-baseurl" type="url" placeholder="http://localhost:11434/v1" autocomplete="off" spellcheck="false" />
+        </label>
+        <label>Modello
+          <input id="ai-model" name="ai-model" type="text" placeholder="es. qwen3.6:27b, gpt-4o-mini, claude-haiku-4-5" autocomplete="off" spellcheck="false" />
+        </label>
+        <label>Chiave API (se serve)
+          <input id="ai-key" type="password" placeholder="resta solo nel tuo browser" autocomplete="off" />
+        </label>
+        <button id="ai-dimentica" type="button" class="btn-sec">Dimentica</button>
+      </div>
+      <p class="ai-avviso">
+        La configurazione resta nel tuo browser e viene inviata solo all'indirizzo
+        che scegli. Con un modello locale non esce nulla dal tuo computer.
+      </p>
+    </details>
+
+    <details class="ai-aiuto" id="ai-aiuto">
+      <summary>L'AI locale non risponde? Apri qui</summary>
+      <div class="ai-aiuto-corpo">
+        <p>
+          Un modello che gira sul tuo computer (Ollama, LM Studio) accetta di
+          default solo le richieste che partono dal computer stesso, e rifiuta
+          quelle che arrivano da un sito web. È una protezione del programma,
+          non un guasto di questa pagina: devi autorizzare, una volta sola,
+          l'indirizzo di questa pagina, cioè
+        </p>
+        <p class="ai-aiuto-origine"><code class="ai-origine">questa pagina</code></p>
+
+        <p class="ai-aiuto-titolo">Ollama — Linux (servizio systemd)</p>
+        <pre><code>sudo systemctl edit ollama</code></pre>
+        <p>Incolla queste due righe nello spazio modificabile e salva:</p>
+<pre><code>[Service]
+Environment="OLLAMA_ORIGINS=<span class="ai-origine">questa pagina</span>"</code></pre>
+        <p>Poi ricarica il servizio:</p>
+        <pre><code>sudo systemctl daemon-reload &amp;&amp; sudo systemctl restart ollama</code></pre>
+
+        <p class="ai-aiuto-titolo">Ollama — macOS</p>
+        <pre><code>launchctl setenv OLLAMA_ORIGINS "<span class="ai-origine">questa pagina</span>"</code></pre>
+        <p>Poi chiudi e riapri Ollama.</p>
+
+        <p class="ai-aiuto-titolo">Ollama — Windows</p>
+        <p>
+          Crea una variabile d'ambiente utente chiamata
+          <code>OLLAMA_ORIGINS</code> con quel valore, poi chiudi e riapri Ollama.
+        </p>
+
+        <p class="ai-aiuto-titolo">LM Studio</p>
+        <p>
+          Nella scheda del server locale attiva l'opzione CORS, poi riavvia il
+          server.
+        </p>
+
+        <p class="ai-aiuto-nota">
+          Che questa pagina sia su <code>https</code> e il tuo modello su
+          <code>http://localhost</code> non è un problema: i browser trattano
+          localhost come indirizzo sicuro. L'unico ostacolo è l'autorizzazione
+          qui sopra. Anche dopo averla data, la richiesta non lascia il tuo
+          computer: va dal tuo browser al tuo modello, e basta.
+        </p>
+      </div>
+    </details>
+
+    <div class="dlg-piede">
+      <button id="annulla-ai" class="btn-sec" type="button">Chiudi</button>
+    </div>
+  </div>
+</dialog>
+
+<!-- Visit counter (GoatCounter): no cookies, no personal data, only totals.
+     It loads on its own; if it is blocked, the site works the same. -->
+<script data-goatcounter="https://matchuni.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script type="module" src="../js/app.js"></script>
+</body>
+</html>

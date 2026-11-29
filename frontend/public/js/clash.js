@@ -10,7 +10,7 @@ function riquadro(clash) {
   const link = document.createElement('a');
   link.className = 'clash-riquadro';
   link.id = clash.id;
-  link.href = `../?c=corso:${encodeURIComponent(clash.a.ateneo)}:${encodeURIComponent(clash.a.corso)}&c=corso:${encodeURIComponent(clash.b.ateneo)}:${encodeURIComponent(clash.b.corso)}&da=clash`;
+  link.href = `../confronta/?c=corso:${encodeURIComponent(clash.a.ateneo)}:${encodeURIComponent(clash.a.corso)}&c=corso:${encodeURIComponent(clash.b.ateneo)}:${encodeURIComponent(clash.b.corso)}&da=clash`;
   for (const [tag, testo] of [['h2', clash.titolo], ['p', `${clash.a.nome} o ${clash.b.nome}`], ['small', clash.tipo]]) {
     const nodo = document.createElement(tag);
     nodo.textContent = testo;

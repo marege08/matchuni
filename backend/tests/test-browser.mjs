@@ -16,7 +16,7 @@
 //
 // USO:  node backend/tests/test-browser.mjs
 //       node backend/tests/test-browser.mjs --porta 8123 --vedi
-//       node backend/tests/test-browser.mjs --url https://matchuni.it/
+//       node backend/tests/test-browser.mjs --url https://matchuni.it/confronta/
 //         --vedi  lascia il browser visibile (utile per guardare cosa succede)
 //         --url   prova un sito gia' pubblicato invece della copia locale: le
 //                 stesse verifiche valgono in produzione, ed e' il modo di
@@ -43,7 +43,7 @@ const PORTA_CDP = PORTA_HTTP + 1;
 const HEADLESS = !argomenti.includes('--vedi');
 // Con --url non si avvia nessun server: si prova il sito indicato.
 const URL_ESTERNO = valoreDi('--url', null);
-const INDIRIZZO = URL_ESTERNO ?? `http://localhost:${PORTA_HTTP}/index.html`;
+const INDIRIZZO = URL_ESTERNO ?? `http://localhost:${PORTA_HTTP}/confronta/index.html`;
 
 const CHROME = ['google-chrome', 'google-chrome-stable', 'chromium'];
 
@@ -190,7 +190,7 @@ async function main() {
   const PROFILO = mkdtempSync(path.join(tmpdir(), 'almalaurea-test-chrome-'));
   try {
     console.log(`Provo: ${INDIRIZZO}\n`);
-    if (server) await aspettaPorta(`http://127.0.0.1:${PORTA_HTTP}/index.html`).catch(() => {});
+    if (server) await aspettaPorta(`http://127.0.0.1:${PORTA_HTTP}/confronta/index.html`).catch(() => {});
 
     for (const binario of CHROME) {
       try {
@@ -654,7 +654,7 @@ async function main() {
       allAvvio.length === 0, allAvvio.join(','));
 
     const corsi = await valuta(`(async () => {
-      const m = await import('./js/db-corsi.js');
+      const m = await import('../js/db-corsi.js');
       const db = await m.caricaAteneoCorsi('70026');
       const [righe, quanti] = db.exec(
         'SELECT COUNT(*), COUNT(DISTINCT corso) FROM dati')[0].values[0];
@@ -704,7 +704,7 @@ async function main() {
     // si cerca con l'etichetta delle triennali, che prepara_db_sito.py
     // --magistrali ha messo al posto di «...al corso di laurea magistrale?».
     const mag = await valuta(`(async () => {
-      const m = await import('./js/db-corsi.js');
+      const m = await import('../js/db-corsi.js');
       const db = await m.caricaAteneoCorsi('70026', 'magistrali');
       const [righe, quanti] = db.exec(
         'SELECT COUNT(*), COUNT(DISTINCT corso) FROM dati')[0].values[0];
@@ -742,8 +742,8 @@ async function main() {
     // (tools/genera_nomi_corso.py --check); qui si controlla che il modulo
     // pubblicato si carichi nel browser e dica le cose giuste.
     const nomi = await valuta(`(async () => {
-      const { NOMI_CORSO, MAGISTRALI } = await import('./js/nomi-corso.js');
-      const { NOMI_ATENEO } = await import('./js/nomi-ateneo.js');
+      const { NOMI_CORSO, MAGISTRALI } = await import('../js/nomi-corso.js');
+      const { NOMI_ATENEO } = await import('../js/nomi-ateneo.js');
       const atenei = Object.keys(NOMI_CORSO);
       return {
         atenei: atenei.length,
@@ -979,9 +979,9 @@ async function main() {
 
     // Ogni ateneo e ogni area hanno una sigla, e nessuna sigla e' doppia.
     const sigle = await valuta(`(async () => {
-      const { SIGLE_ATENEO, SIGLE_GRUPPO } = await import('./js/sigle.js');
-      const { NOMI_ATENEO } = await import('./js/nomi-ateneo.js');
-      const { NOMI_GRUPPO } = await import('./js/nomi-gruppo.js');
+      const { SIGLE_ATENEO, SIGLE_GRUPPO } = await import('../js/sigle.js');
+      const { NOMI_ATENEO } = await import('../js/nomi-ateneo.js');
+      const { NOMI_GRUPPO } = await import('../js/nomi-gruppo.js');
       const mancano = [...Object.keys(NOMI_ATENEO).filter((c) => !SIGLE_ATENEO[c]),
                        ...Object.keys(NOMI_GRUPPO).filter((c) => !SIGLE_GRUPPO[c])];
       const tutte = [...Object.values(SIGLE_ATENEO), ...Object.values(SIGLE_GRUPPO)];
@@ -1068,7 +1068,7 @@ async function main() {
     // Lo strato AI non conosce ancora i corsi: una colonna «corso» proposta
     // da un modello deve essere scartata dal validatore, non arrivare alla UI.
     const scartoAi = await valuta(`(async () => {
-      const { validaQuery } = await import('./js/ai/validatore.js');
+      const { validaQuery } = await import('../js/ai/validatore.js');
       const q = validaQuery({ colonne: [{ tipo: 'corso', codice: '0580106203100003' }], domande: [] });
       return { tenute: q.colonne.length, scartate: q.scartati.colonne.length };
     })()`);
@@ -1097,7 +1097,7 @@ async function main() {
       };
       return true;
     })()`);
-    const bolognaGiaAperta = await valuta(`import('./js/db-corsi.js').then((m) => m.ateneiInMemoria().includes('70003'))`);
+    const bolognaGiaAperta = await valuta(`import('../js/db-corsi.js').then((m) => m.ateneiInMemoria().includes('70003'))`);
     verifica('il caso del download in ritardo parte davvero (Bologna non ancora aperta)',
       !bolognaGiaAperta);
     await scegliNellaPrimaColonna('sel-codice', '70003');
@@ -1124,7 +1124,7 @@ async function main() {
     // --- 9c. Un ateneo ancora in download non viene sfrattato dalla memoria ---
     // Sfrattarlo butterebbe il trasferimento e, tornandoci, lo si riscaricherebbe.
     const sfratto = await valuta(`(async () => {
-      const m = await import('./js/db-corsi.js');
+      const m = await import('../js/db-corsi.js');
       const vero = window.fetch;
       let sblocca;
       const cancello = new Promise((ok) => { sblocca = ok; });
@@ -1448,7 +1448,7 @@ async function main() {
       window.__eventi = [];
       setTimeout(() => { window.goatcounter = { count: (o) => window.__eventi.push(o.path) }; }, 1000);
     ` });
-    const catalogo = await apriScheda(new URL('clash/', INDIRIZZO).href);
+    const catalogo = await apriScheda(new URL('../clash/', INDIRIZZO).href);
     await aspettaInPagina(catalogo.valuta, `document.querySelectorAll('.clash-riquadro').length > 0`, 'catalogo Clash');
     const voci = await catalogo.valuta(`(async () => (await (await fetch('elenco.json')).json()).clash)()`);
     const links = await catalogo.valuta(`[...document.querySelectorAll('.clash-riquadro')].map(a => ({ id: a.id, href: a.href }))`);
@@ -1839,7 +1839,7 @@ async function main() {
     const sfrattoLm = await apriLink(`?c=${MECCANICA_LM}&c=ateneo:70026`);
     await aspettaCorsi(sfrattoLm);
     const esitoSfratto = await sfrattoLm.valuta(`(async () => {
-      const m = await import('./js/db-corsi.js');
+      const m = await import('../js/db-corsi.js');
       for (const c of ['70097', '70099', '70110', '70137', '70153']) await m.caricaAteneoCorsi(c);
       const ch = document.querySelector('#accordion-filtri input[type=checkbox]');
       ch.click(); ch.click();
@@ -1954,6 +1954,97 @@ async function main() {
       contatore.assente && contatore.piede && sceltaContata.length === 1 &&
       sceltaContata[0].path === 'ateneo: Roma Tre' && sceltaContata[0].event === true,
       JSON.stringify(contatore));
+
+    // --- 9g. La landing (/): redirect dei vecchi link, link vivi, fonte visibile, tema scuro ---
+    // Aggiunta il 29 nov 2026 con la nuova home: prima di allora «/» era lo
+    // strumento, adesso e' una pagina a se' e i vecchi link (?c=..., #scheda/...)
+    // devono continuare ad aprire lo strumento.
+    const BASE_HOME = new URL('../', INDIRIZZO).href;
+    const home = await apriScheda('about:blank');
+    await home.invia('Page.enable');
+    const vai = async (suffisso) => {
+      await home.invia('Page.navigate', { url: BASE_HOME + suffisso });
+      await attendi(600);
+      await aspettaInPagina(home.valuta, `document.readyState === 'complete'`, `landing ${suffisso || '/'}`);
+      return home.valuta(`({ path: location.pathname, search: location.search, hash: location.hash })`);
+    };
+    const QUERY_CONFRONTO = '?c=corso:70027:0580206203100001&c=corso:70002:0720106203100010';
+    const nudo = await vai('');
+    verifica('la home «/» resta la landing: nessun redirect, un solo h1 col titolo',
+      !nudo.path.includes('confronta') &&
+      await home.valuta(`document.querySelectorAll('h1').length === 1 && /Lavoro e stipendi/.test(document.querySelector('h1').textContent)`),
+      JSON.stringify(nudo));
+
+    const vecchio = await vai(QUERY_CONFRONTO + '&vista=completa');
+    verifica('un vecchio link «/?c=…» porta allo strumento tenendo i parametri',
+      vecchio.path.endsWith('/confronta/') && vecchio.search === QUERY_CONFRONTO + '&vista=completa', JSON.stringify(vecchio));
+    const scheda1 = await vai('#scheda/70027');
+    verifica('un vecchio link «/#scheda/…» porta allo strumento tenendo l\'ancora',
+      scheda1.path.endsWith('/confronta/') && scheda1.hash === '#scheda/70027', JSON.stringify(scheda1));
+    const social = await vai('?fbclid=abc&utm_source=x');
+    verifica('un link da social («?fbclid», «?utm_…») resta sulla landing',
+      !social.path.includes('confronta'), JSON.stringify(social));
+    const ancore = [];
+    for (const a of ['#voto', '#dati', '#clash', '#come', '#contatti']) ancore.push((await vai(a)).path);
+    verifica('le ancore della landing (#come, #voto, #dati, #clash, #contatti) non fanno redirect',
+      ancore.every((x) => !x.includes('confronta')), ancore.join(' '));
+
+    await vai('');
+    const rotti = await home.valuta(`(async () => {
+      const esito = [];
+      for (const a of document.querySelectorAll('a[href]')) {
+        const h = a.getAttribute('href');
+        if (/^(mailto:|#)/.test(h)) continue;
+        const u = new URL(a.href);
+        const r = await fetch(u.href.split('#')[0], { method: 'GET' });
+        if (!r.ok) esito.push(h + ' ' + r.status);
+      }
+      return esito;
+    })()`);
+    verifica('ogni link della landing risponde (niente 404 verso confronta/, clash/, link profondi)',
+      rotti.length === 0, rotti.join(', '));
+
+    const link = await home.valuta(`(() => {
+      const f = document.querySelector('a.win__act');
+      const u = new URL(f.href);
+      const c = u.searchParams.getAll('c');
+      return { c, vista: u.searchParams.get('vista'), da: u.searchParams.get('da'),
+        tutti: [...document.querySelectorAll('a[href*="confronta/?c="]')].every(a => new URL(a.href).searchParams.get('da') === 'home') };
+    })()`);
+    verifica('il link «Apri questo confronto» ha i due corsi, vista=completa e da=home; i link ai Clash hanno da=home',
+      link.c.length === 2 && link.vista === 'completa' && link.da === 'home' && link.tutti, JSON.stringify(link));
+
+    const fonte = await home.valuta(`(() => {
+      const t = document.body.innerText;
+      return { fonte: /AlmaLaurea/.test(t), studente: /progetto indipendente di uno studente/i.test(t), licenza: /citazione della fonte/i.test(t) };
+    })()`);
+    verifica('la landing dice da dove vengono i dati e che e\' un progetto indipendente di uno studente',
+      fonte.fonte && fonte.studente && fonte.licenza, JSON.stringify(fonte));
+
+    // Il difetto del 29 nov 2026: in tema scuro il footer aveva testo scuro su
+    // fondo scuro e la fonte AlmaLaurea non si leggeva.
+    await home.valuta(`localStorage.setItem('almalaurea-tema', 'scuro')`);
+    await vai('');
+    const contrasti = await home.valuta(`(() => {
+      const c = document.createElement('canvas'); c.width = c.height = 1;
+      const x = c.getContext('2d', { willReadFrequently: true });
+      const rgb = (col) => { x.clearRect(0, 0, 1, 1); x.fillStyle = '#000'; x.fillStyle = col; x.fillRect(0, 0, 1, 1); return [...x.getImageData(0, 0, 1, 1).data].slice(0, 3); };
+      const lum = ([r, g, b]) => { const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }; return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b); };
+      const rapporto = (a, b) => { const l1 = lum(a), l2 = lum(b); return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05); };
+      const fondo = rgb(getComputedStyle(document.getElementById('contatti')).backgroundColor);
+      const out = {};
+      for (const sel of ['.footer__lede', '.footer__legal p', '.close__word']) {
+        const el = document.querySelector('#contatti ' + sel);
+        out[sel] = el ? +rapporto(rgb(getComputedStyle(el).color), fondo).toFixed(1) : 0;
+      }
+      return { tono: document.documentElement.dataset.tone, out };
+    })()`);
+    verifica('in tema scuro il testo del footer (fonte AlmaLaurea, «di uno studente», nome) si legge: contrasto almeno 4,5:1',
+      contrasti.tono === 'dark' && Object.values(contrasti.out).every((v) => v >= 4.5), JSON.stringify(contrasti));
+    await home.valuta(`localStorage.removeItem('almalaurea-tema')`);
+
+    verifica('nessun errore nella console della landing', home.erroriConsole.length === 0, home.erroriConsole.join(' / '));
+    home.chiudi();
 
     // --- 10. Console pulita ---
     await attendi(300);

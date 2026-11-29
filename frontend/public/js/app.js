@@ -256,7 +256,7 @@ async function caricaDatabase() {
   // Shared with the per-university course databases (db-corsi.js), so sql.js
   // is initialized once for the whole page.
   const SQL = await inizializzaSql();
-  const risposta = await fetch('almalaurea.sqlite');
+  const risposta = await fetch('../almalaurea.sqlite');
   if (!risposta.ok) {
     throw new Error(`Impossibile scaricare almalaurea.sqlite (HTTP ${risposta.status}). È nella stessa cartella di questa pagina?`);
   }
@@ -2440,7 +2440,7 @@ async function avvia() {
     let esempio = null;
     if (!linkValido && TELEFONO.matches) {
       try {
-        const risposta = await fetch('clash/elenco.json');
+        const risposta = await fetch('../clash/elenco.json');
         if (risposta.ok) {
           const dati = await risposta.json();
           esempio = (Array.isArray(dati.clash) ? dati.clash : []).find((c) => {
@@ -2455,7 +2455,7 @@ async function avvia() {
         iniziali = [esempio.a, esempio.b].map((c) => ({ tipo: 'corso', ateneo: c.ateneo, codice: c.corso }));
         const nota = document.getElementById('clash-esempio');
         nota.replaceChildren(document.createTextNode(`Esempio: l'ultimo Clash, ${esempio.titolo}: ${esempio.a.nome} o ${esempio.b.nome}. Cambia le università quando vuoi. `),
-          el('a', { href: 'clash/' }, 'Tutti i Clash'));
+          el('a', { href: '../clash/' }, 'Tutti i Clash'));
         nota.hidden = false;
       }
     }

@@ -1,4 +1,5 @@
 venv/
+frontend/public/.taste-skill/
 docs/
 
 # Cache dei bytecode Python: rigenerata a ogni esecuzione, non va versionata.

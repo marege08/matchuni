@@ -87,7 +87,7 @@ const aperti = new Map();
  */
 async function scaricaAteneo(codice, fonte) {
   const SQL = await inizializzaSql();
-  const risposta = await fetch(`${CARTELLE[fonte]}/${codice}.sqlite`);
+  const risposta = await fetch(`../${CARTELLE[fonte]}/${codice}.sqlite`);
   if (!risposta.ok) {
     throw new Error(`Impossibile scaricare i corsi di ${NOMI_ATENEO[codice]} (HTTP ${risposta.status}).`);
   }
