@@ -1,6 +1,38 @@
 {
  "clash": [
   {
+   "id": "fisioterapia-roma",
+   "titolo": "Fisioterapia",
+   "tipo": "triennale",
+   "uscito": "2026-11-29T13:07:08+0000",
+   "a": {
+    "nome": "Sapienza",
+    "ateneo": "70026",
+    "corso": "0580106204700016"
+   },
+   "b": {
+    "nome": "Tor Vergata",
+    "ateneo": "70027",
+    "corso": "0580206204700001"
+   }
+  },
+  {
+   "id": "ingegneria-edile-polito-sapienza",
+   "titolo": "Edile magistrale",
+   "tipo": "magistrale",
+   "uscito": "2026-11-29T12:34:28+0000",
+   "a": {
+    "nome": "PoliTo",
+    "ateneo": "70032",
+    "corso": "0010207302500001"
+   },
+   "b": {
+    "nome": "Sapienza",
+    "ateneo": "70026",
+    "corso": "0580107302500002"
+   }
+  },
+  {
    "id": "informatica-tv-bari",
    "titolo": "Informatica",
    "tipo": "triennale",
