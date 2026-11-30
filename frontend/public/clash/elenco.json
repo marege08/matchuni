@@ -17,6 +17,22 @@
    }
   },
   {
+   "id": "ingegneria-meccanica-polito-palermo",
+   "titolo": "Ingegneria meccanica",
+   "tipo": "triennale",
+   "uscito": "2026-11-29T12:56:27+0000",
+   "a": {
+    "nome": "PoliTo",
+    "ateneo": "70032",
+    "corso": "0010206200900014"
+   },
+   "b": {
+    "nome": "Palermo",
+    "ateneo": "70020",
+    "corso": "0820106200900003"
+   }
+  },
+  {
    "id": "ingegneria-edile-polito-sapienza",
    "titolo": "Edile magistrale",
    "tipo": "magistrale",
