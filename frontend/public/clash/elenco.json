@@ -1,6 +1,54 @@
 {
  "clash": [
   {
+   "id": "chimica-unical-roma",
+   "titolo": "Chimica",
+   "tipo": "triennale",
+   "uscito": "2026-11-30T12:00:08+0000",
+   "a": {
+    "nome": "Unical",
+    "ateneo": "70005",
+    "corso": "0780106202700001"
+   },
+   "b": {
+    "nome": "Sapienza",
+    "ateneo": "70026",
+    "corso": "0580106202700001"
+   }
+  },
+  {
+   "id": "ingegneria-elettronica-roma-tv",
+   "titolo": "Ingegneria elettronica",
+   "tipo": "triennale",
+   "uscito": "2026-11-30T10:40:07+0000",
+   "a": {
+    "nome": "Sapienza",
+    "ateneo": "70026",
+    "corso": "0580106200800007"
+   },
+   "b": {
+    "nome": "Tor Vergata",
+    "ateneo": "70027",
+    "corso": "0580206200800004"
+   }
+  },
+  {
+   "id": "ingegneria-biomedica-bologna-pisa",
+   "titolo": "Ingegneria biomedica",
+   "tipo": "triennale",
+   "uscito": "2026-11-30T09:54:05+0000",
+   "a": {
+    "nome": "Bologna",
+    "ateneo": "70003",
+    "corso": "0370106200800001"
+   },
+   "b": {
+    "nome": "Pisa",
+    "ateneo": "70024",
+    "corso": "0500106200800009"
+   }
+  },
+  {
    "id": "fisioterapia-roma",
    "titolo": "Fisioterapia",
    "tipo": "triennale",
