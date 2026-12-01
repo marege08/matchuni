@@ -1,6 +1,38 @@
 {
  "clash": [
   {
+   "id": "matematica-magistrale-genova-milano",
+   "titolo": "Matematica magistrale",
+   "tipo": "magistrale",
+   "uscito": "2026-12-01T13:55:26+0000",
+   "a": {
+    "nome": "Genova",
+    "ateneo": "70011",
+    "corso": "0100107304100001"
+   },
+   "b": {
+    "nome": "Statale",
+    "ateneo": "70015",
+    "corso": "0150107304100001"
+   }
+  },
+  {
+   "id": "ingegneria-elettronica-roma-tre",
+   "titolo": "Ingegneria elettronica",
+   "tipo": "triennale",
+   "uscito": "2026-12-01T13:28:42+0000",
+   "a": {
+    "nome": "Roma Tre",
+    "ateneo": "70117",
+    "corso": "0580706200800004"
+   },
+   "b": {
+    "nome": "Sapienza",
+    "ateneo": "70026",
+    "corso": "0580106200800007"
+   }
+  },
+  {
    "id": "chimica-unical-roma",
    "titolo": "Chimica",
    "tipo": "triennale",
