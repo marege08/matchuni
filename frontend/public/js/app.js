@@ -7,7 +7,11 @@
 //
 // No bundler is used: ES modules are imported directly from static files.
 
-import { CONFIG_FILTRI } from './config-filtri.js';
+// The Pro fields as students read them (groups, short names, natural order,
+// units): presentazione-campi.js, built on config-filtri.js without changing it.
+import {
+  CONFIG_CAMPI as CONFIG_FILTRI, nomeOpzione, unita, formattaValore, normalizza,
+} from './presentazione-campi.js';
 import { processData } from './processData.js';
 import { NOMI_ATENEO } from './nomi-ateneo.js';
 import { NOMI_GRUPPO } from './nomi-gruppo.js';
@@ -64,6 +68,10 @@ let codiciGruppo = [];
 // are looked up inside that university's database.
 let colonne = [];
 let contatoreColonne = 0;
+
+/** Most columns in a comparison: past four the names get cut and the colours blur. */
+const MAX_COLONNE = 4;
+const TESTO_LIMITE = `Massimo ${MAX_COLONNE} colonne: togline una per aggiungerne un'altra.`;
 // The full table as last drawn by renderTabella(), for the Excel download:
 // { colonne: [{ colonna, numerosita }], righe: [{ macro, domanda, opzione,
 // celle: [{ valore, testo, piccolo }] }] }, or null when it shows no values.
@@ -691,6 +699,7 @@ function creaColonna(tipoIniziale, codiceIniziale, ateneoIniziale) {
 
 /** Adds a university column on a wide screen and redraws. */
 function aggiungiColonna() {
+  if (colonne.length >= MAX_COLONNE) return;
   togliEsempio();
   // Prefer a university that has not already been selected, when available.
   const usati = new Set(colonne.filter((c) => c.tipo === 'ateneo').map((c) => c.codice));
@@ -700,6 +709,17 @@ function aggiungiColonna() {
 }
 
 elBtnAggiungiColonna.addEventListener('click', aggiungiColonna);
+
+// Shown in place of the + once the comparison is full.
+const elLimiteColonne = el('p', { class: 'limite-colonne', hidden: '' }, TESTO_LIMITE);
+elBtnAggiungiColonna.after(elLimiteColonne);
+
+/** Swaps the + for the limit note when the comparison is full. */
+function aggiornaLimiteColonne() {
+  const pieno = colonne.length >= MAX_COLONNE;
+  elBtnAggiungiColonna.hidden = pieno;
+  elLimiteColonne.hidden = !pieno;
+}
 
 // --- 2b. Column tokens and pop-up, on a phone ---
 // The column boxes take half a phone screen before the first number. There
@@ -741,6 +761,7 @@ function apriColonna(id) {
  * example university ever appears and closing the pop-up adds nothing.
  */
 function apriNuovaColonna() {
+  if (colonne.length >= MAX_COLONNE) return;
   const campo = creaTendina({
     etichetta: 'Ateneo o area',
     classe: 'campo-entita',
@@ -791,7 +812,8 @@ function renderGettoni() {
       el('span', { class: 'gettone-cerchio', 'aria-hidden': 'true' }, '+'),
       el('span', { class: 'gettone-nota', 'aria-hidden': 'true' }, 'UNI'));
   aggiungi.addEventListener('click', apriNuovaColonna);
-  elGettoni.replaceChildren(...gettoni, aggiungi);
+  const pieno = colonne.length >= MAX_COLONNE;
+  elGettoni.replaceChildren(...gettoni, pieno ? el('p', { class: 'limite-colonne' }, TESTO_LIMITE) : aggiungi);
 }
 
 /**
@@ -835,8 +857,9 @@ const ELEMENTO_VOCE = new Map();
 const ID_PRINCIPALI = new Set();
 for (const ind of [...INDICATORI_CRUSCOTTO, ...ALTRI_INDICATORI_PRINCIPALI]) {
   for (const { voce } of VOCE_PER_ID.values()) {
-    if (voce.indagine === ind.indagine && voce.categoria === ind.categoria &&
-        voce.indicatori.includes(ind.indicatore)) {
+    // An option moved to another question keeps its own category (categoriaDi).
+    if (voce.indagine === ind.indagine && voce.indicatori.includes(ind.indicatore) &&
+        (voce.categoriaDi?.[ind.indicatore] ?? voce.categoria) === ind.categoria) {
       ID_PRINCIPALI.add(voce.id);
     }
   }
@@ -893,6 +916,7 @@ function aggiornaVisibilitaVoci() {
     dati.details.hidden = !dati.voci.some(voceDisponibile);
   }
   aggiornaTuttiIConteggi();
+  if (elCercaCampi?.value) filtraCampi();
 }
 /** Refreshes all macro-category question counters. */
 function aggiornaTuttiIConteggi() {
@@ -948,7 +972,9 @@ function renderFiltri() {
       });
 
       const testo = document.createElement('span');
-      testo.textContent = voce.label;
+      testo.textContent = voce.nome;
+      // The official AlmaLaurea wording, when the short name differs.
+      if (voce.nome !== voce.label) label.title = voce.label;
 
       label.append(input, testo);
       lista.appendChild(label);
@@ -970,28 +996,66 @@ function renderFiltri() {
     elAccordionFiltri.appendChild(details);
     aggiornaConteggio(macro);
   }
+  elAccordionFiltri.appendChild(elNessunCampo);
 }
+
+// --- Field search ---
+// Filters the pills as you type: every word must appear (accents ignored) in
+// the short name, the official wording, the options or a few synonyms
+// (presentazione-campi.js). The groups with a match open; clearing the box
+// puts back the groups as they were. Hiding uses its own class, so a question
+// hidden by the definition or by the columns stays hidden.
+const elCercaCampi = document.getElementById('cerca-campi');
+const elNessunCampo = el('p', { class: 'nessun-campo', hidden: '' }, 'Nessun campo con queste parole.');
+let apertiPrimaDellaRicerca = null;
+
+function filtraCampi() {
+  const parole = normalizza(elCercaCampi?.value ?? '').split(/\s+/).filter(Boolean);
+  const attiva = parole.length > 0;
+  if (attiva && !apertiPrimaDellaRicerca) {
+    apertiPrimaDellaRicerca = new Map([...conteggiPerMacro.values()].map((d) => [d.details, d.details.open]));
+  }
+  elAccordionFiltri.classList.toggle('in-ricerca', attiva);
+  let trovati = 0;
+  for (const { voci, details } of conteggiPerMacro.values()) {
+    let nelGruppo = 0;
+    for (const voce of voci) {
+      const ok = !attiva || parole.every((p) => voce.cerca.includes(p));
+      ELEMENTO_VOCE.get(voce.id)?.classList.toggle('fuori-ricerca', !ok);
+      if (ok && voceDisponibile(voce)) nelGruppo++;
+    }
+    details.classList.toggle('fuori-ricerca', attiva && nelGruppo === 0);
+    if (attiva) details.open = nelGruppo > 0;
+    trovati += nelGruppo;
+  }
+  if (!attiva && apertiPrimaDellaRicerca) {
+    for (const [details, aperto] of apertiPrimaDellaRicerca) details.open = aperto;
+    apertiPrimaDellaRicerca = null;
+  }
+  elNessunCampo.hidden = !attiva || trovati > 0;
+}
+elCercaCampi?.addEventListener('input', filtraCampi);
 
 // --- `occupazione` employment outcomes survey definition selector ---
 
 // Derive the macro-category containing the `occupazione` employment outcomes survey from the data,
 // so a future generator rename does not make this text inaccurate.
-const MACRO_OCCUPAZIONE = ORDINE_MACRO.find((m) =>
-  CONFIG_FILTRI[m].some((v) => v.indagine === 'occupazione')
+const VOCI_OCCUPAZIONE = ORDINE_MACRO.flatMap((m) =>
+  CONFIG_FILTRI[m].filter((v) => v.indagine === 'occupazione')
 );
 
 /** Updates the explanation and available-question count for the definition. */
 function aggiornaNotaDefinizione() {
-  if (!elNotaDefinizione || !MACRO_OCCUPAZIONE) return;
+  if (!elNotaDefinizione || VOCI_OCCUPAZIONE.length === 0) return;
   // The denominator leaves out course-only questions while no course column
   // exists: they do not depend on the definition, and counting them would
   // report as hidden by the definition questions it does not hide.
-  const voci = CONFIG_FILTRI[MACRO_OCCUPAZIONE].filter(voceNelConfronto);
+  const voci = VOCI_OCCUPAZIONE.filter(voceNelConfronto);
   const disponibili = voci.filter(voceDisponibile).length;
   const spiegazione = TESTO_DEFINIZIONE[definizioneScelta] ?? '';
   elNotaDefinizione.textContent =
     `${spiegazione} Con questa scelta sono consultabili ${disponibili} delle ` +
-    `${voci.length} domande di «${MACRO_OCCUPAZIONE}»; le altre categorie non cambiano.`;
+    `${voci.length} domande sul lavoro dopo la laurea; le altre non cambiano.`;
 }
 
 /** Renders the employment outcomes survey definition selector when multiple definitions exist. */
@@ -1221,7 +1285,9 @@ function testoCampione(campione) {
 function formattaIntestazioneColonna(colonna, numerosita, indaginiMostrate, inCaricamento, indice) {
   const contenitore = document.createElement('div');
   const riga1 = document.createElement('div');
-  riga1.append(creaSegno(indice), etichettaColonna(colonna));
+  // Course names come lowercase from the source: the header starts with a capital.
+  const nome = etichettaColonna(colonna);
+  riga1.append(creaSegno(indice), nome.charAt(0).toUpperCase() + nome.slice(1));
   contenitore.appendChild(riga1);
 
   // A course name alone does not say where the course is taught.
@@ -1238,16 +1304,23 @@ function formattaIntestazioneColonna(colonna, numerosita, indaginiMostrate, inCa
     contenitore.appendChild(riga);
   }
 
+  // One short line per survey, named by what it measures; the full counts stay
+  // in the tooltip.
+  const dettagli = [];
   for (const indagine of indaginiMostrate) {
     const n = numerosita.get(indagine);
     if (!n || n.laureati == null) continue;
     const riga = document.createElement('small');
-    riga.textContent =
-      indagine === 'occupazione'
-        ? `${formattaNumero(n.laureati)} laureati · ${formattaNumero(n.compilatori)} intervistati`
-        : `${formattaNumero(n.laureati)} laureati`;
+    if (indagine === 'occupazione') {
+      riga.textContent = `${formattaNumero(n.compilatori)} intervistati sul lavoro`;
+      dettagli.push(`Lavoro dopo la laurea: ${formattaNumero(n.compilatori)} intervistati su ${formattaNumero(n.laureati)} laureati.`);
+    } else {
+      riga.textContent = `${formattaNumero(n.laureati)} laureati`;
+      dettagli.push(`Profilo dei laureati: ${formattaNumero(n.laureati)} laureati.`);
+    }
     contenitore.appendChild(riga);
   }
+  if (dettagli.length > 0) contenitore.title = dettagli.join('\n');
   return contenitore;
 }
 
@@ -1277,20 +1350,24 @@ function creaCellaTesto(testo, classe) {
  * @param {object|null} campione - Sample returned by campioneDellaRiga().
  * @returns {HTMLElement} Value cell.
  */
-function creaCellaValore(infoValore, campione) {
+function creaCellaValore(infoValore, campione, u, posto) {
   const td = document.createElement('td');
   if (!infoValore) {
     td.textContent = '—';
     td.title = 'Nessun dato per questa combinazione';
     return td;
   }
-  const testo = processData(infoValore);
-  td.textContent = testo;
-  td.className = infoValore.valore !== null && infoValore.valore !== undefined
-    ? 'cella-valore'
-    : 'cella-nota';
+  const numero = infoValore.valore !== null && infoValore.valore !== undefined;
+  td.textContent = numero && u ? formattaValore(infoValore.valore, u) : processData(infoValore);
+  td.className = numero ? 'cella-valore' : 'cella-nota';
+  // A percentage carries a thin bar as long as its share, in the column's tone.
+  if (numero && u?.tipo === 'pct') {
+    td.classList.add('con-barra');
+    td.dataset.posto = String(posto);
+    td.style.setProperty('--quota', String(Math.max(0, Math.min(1, infoValore.valore / 100))));
+  }
   // The small-sample mark qualifies a number: a note in its place gets none.
-  if (td.className === 'cella-valore' && campionePiccolo(campione)) {
+  if (numero && campionePiccolo(campione)) {
     td.classList.add('cella-campione-piccolo');
   }
 
@@ -1337,23 +1414,6 @@ function aggiornaLegendaCampione(quante) {
     `* Valore basato su meno di ${SOGLIA_CAMPIONE_PICCOLO} rispondenti: ` +
     'campione piccolo, differenze piccole fra colonne non sono significative. ' +
     'Passa il mouse su una cella per la numerosit\u00e0 esatta.';
-}
-
-/**
- * Marks in bold the highest value of a table row.
- *
- * Only numeric values compete, and only when at least two columns have one
- * and they are not all equal: a lone value or a tie has no "highest". The
- * note under the table says that highest does not mean best.
- *
- * @param {{td: HTMLElement, valore: (number|null|undefined)}[]} celle - Cells of one row.
- */
-function segnaMassimo(celle) {
-  const numeriche = celle.filter((c) => typeof c.valore === 'number');
-  if (numeriche.length < 2) return;
-  const massimo = Math.max(...numeriche.map((c) => c.valore));
-  if (numeriche.every((c) => c.valore === massimo)) return;
-  for (const c of numeriche) if (c.valore === massimo) c.td.classList.add('alto');
 }
 
 /** Name of the survey's respondents, as a warning sentence uses it. */
@@ -1428,7 +1488,7 @@ function aggiornaAvvisi(datiPerColonna) {
 // The full table stays hidden until the first press of "Confronta"; from then
 // on it follows every change by itself, so it can never show numbers that no
 // longer match the menus.
-let risultatoMostrato = false;
+let risultatoMostrato = !elAzioneConfronta;
 
 /**
  * Shows the full table, the first time replacing the button with a note.
@@ -1439,14 +1499,14 @@ function mostraRisultato(scorri) {
   if (!risultatoMostrato) {
     risultatoMostrato = true;
     elRisultato.classList.remove('nascosto');
-    elAzioneConfronta.replaceChildren(
+    elAzioneConfronta?.replaceChildren(
       el('p', { class: 'dal-vivo' }, 'Da qui in poi il confronto si aggiorna da solo a ogni modifica.')
     );
   }
   if (scorri) elRisultato.scrollIntoView({ block: 'start' });
 }
 
-document.getElementById('btn-confronta').addEventListener('click', () => mostraRisultato(true));
+document.getElementById('btn-confronta')?.addEventListener('click', () => mostraRisultato(true));
 
 /** Renders the comparison table from the current selections and database. */
 function renderTabella() {
@@ -1483,6 +1543,7 @@ function renderTabella() {
     AGGIORNA_CAMPI_COLONNA.get(c.id)?.();
   });
   renderGettoni();
+  aggiornaLimiteColonne();
 
   if (colonne.length === 0) {
     const tr = document.createElement('tr');
@@ -1528,7 +1589,7 @@ function renderTabella() {
   const trHead = document.createElement('tr');
   const thDomanda = document.createElement('th');
   thDomanda.className = 'colonna-domanda';
-  thDomanda.textContent = 'Domanda';
+  thDomanda.textContent = '';
   trHead.appendChild(thDomanda);
   for (const { colonna, indice, numerosita, inCaricamento } of datiPerColonna) {
     const th = document.createElement('th');
@@ -1570,11 +1631,14 @@ function renderTabella() {
         // Standalone indicator: one row with its direct value.
         const tr = document.createElement('tr');
         tr.className = 'riga-domanda-intestazione';
-        tr.appendChild(creaCellaTesto(voce.label, 'colonna-domanda'));
-        const k = chiave(voce.indagine, voce.categoria, voce.indicatori[0]);
-        const celle = [];
+        const tdDomanda = creaCellaTesto(voce.nome, 'colonna-domanda');
+        tdDomanda.title = voce.label;
+        tr.appendChild(tdDomanda);
+        const ind0 = voce.indicatori[0];
+        const u = unita(voce, ind0);
+        const k = chiave(voce.indagine, voce.categoriaDi?.[ind0] ?? voce.categoria, ind0);
         const celleModello = [];
-        for (const { colonna, mappa, numerosita } of datiPerColonna) {
+        for (const { colonna, indice, mappa, numerosita } of datiPerColonna) {
           if (soloPerICorsi(voce, voce.indicatori[0], colonna)) {
             tr.appendChild(creaCellaSoloCorso());
             celleModello.push({ valore: null, testo: TESTO_SOLO_CORSO, piccolo: false });
@@ -1582,9 +1646,8 @@ function renderTabella() {
           }
           const campione = campioneDellaRiga(numerosita, voce.indagine);
           const info = mappa.get(k);
-          const cella = creaCellaValore(info, campione);
+          const cella = creaCellaValore(info, campione, u, indice % FORME_SEGNO.length);
           if (cella.classList.contains('cella-campione-piccolo')) sottoSoglia++;
-          celle.push({ td: cella, valore: info?.valore });
           celleModello.push({
             valore: info?.valore ?? null,
             testo: cella.textContent,
@@ -1592,15 +1655,17 @@ function renderTabella() {
           });
           tr.appendChild(cella);
         }
-        segnaMassimo(celle);
         elTabellaBody.appendChild(tr);
-        modello.righe.push({ macro, domanda: voce.label, opzione: '', celle: celleModello });
+        // The file keeps AlmaLaurea's own wording, so it can be checked against the source.
+        modello.righe.push({ macro: voce.macroUfficiale, domanda: voce.label, opzione: '', celle: celleModello });
       } else {
         // Multi-option question: a title row without values followed by one
         // sub-row per indicator, using the same sheet columns.
         const trTitolo = document.createElement('tr');
         trTitolo.className = 'riga-domanda-intestazione';
-        trTitolo.appendChild(creaCellaTesto(voce.label, 'colonna-domanda'));
+        const tdTitolo = creaCellaTesto(voce.nome, 'colonna-domanda');
+        tdTitolo.title = voce.label;
+        trTitolo.appendChild(tdTitolo);
         for (let i = 0; i < datiPerColonna.length; i++) {
           trTitolo.appendChild(creaCellaTesto(''));
         }
@@ -1613,11 +1678,13 @@ function renderTabella() {
           if (!conCorsi && voce.indicatoriSoloCorso?.includes(indicatore)) continue;
           const tr = document.createElement('tr');
           tr.className = 'riga-indicatore';
-          tr.appendChild(creaCellaTesto(indicatore, 'colonna-domanda'));
-          const k = chiave(voce.indagine, voce.categoria, indicatore);
-          const celle = [];
+          const tdOpzione = creaCellaTesto(nomeOpzione(indicatore), 'colonna-domanda');
+          if (tdOpzione.textContent !== indicatore) tdOpzione.title = indicatore;
+          tr.appendChild(tdOpzione);
+          const u = unita(voce, indicatore);
+          const k = chiave(voce.indagine, voce.categoriaDi?.[indicatore] ?? voce.categoria, indicatore);
           const celleModello = [];
-          for (const { colonna, mappa, numerosita } of datiPerColonna) {
+          for (const { colonna, indice, mappa, numerosita } of datiPerColonna) {
             if (soloPerICorsi(voce, indicatore, colonna)) {
               tr.appendChild(creaCellaSoloCorso());
               celleModello.push({ valore: null, testo: TESTO_SOLO_CORSO, piccolo: false });
@@ -1625,9 +1692,8 @@ function renderTabella() {
             }
             const campione = campioneDellaRiga(numerosita, voce.indagine);
             const info = mappa.get(k);
-            const cella = creaCellaValore(info, campione);
+            const cella = creaCellaValore(info, campione, u, indice % FORME_SEGNO.length);
             if (cella.classList.contains('cella-campione-piccolo')) sottoSoglia++;
-            celle.push({ td: cella, valore: info?.valore });
             celleModello.push({
               valore: info?.valore ?? null,
               testo: cella.textContent,
@@ -1635,9 +1701,8 @@ function renderTabella() {
             });
             tr.appendChild(cella);
           }
-          segnaMassimo(celle);
           elTabellaBody.appendChild(tr);
-          modello.righe.push({ macro, domanda: voce.label, opzione: indicatore, celle: celleModello });
+          modello.righe.push({ macro: voce.macroUfficiale, domanda: voce.label, opzione: indicatore, celle: celleModello });
         }
       }
     }
@@ -2378,7 +2443,7 @@ mostraTema();
 // the site instead of stepping through every pick.
 
 /** Most columns a link may open, so a crafted link cannot overload the page. */
-const MAX_COLONNE_LINK = 8;
+const MAX_COLONNE_LINK = MAX_COLONNE;
 
 /**
  * Reads the columns of a link. Every code is checked against the real
@@ -2617,7 +2682,7 @@ function applicaQuery({ colonne: colonneQuery, domande }) {
   if (colonneQuery.length > 0) {
     elColonneSchede.innerHTML = '';
     colonne = [];
-    for (const c of colonneQuery) creaColonna(c.tipo, c.codice);
+    for (const c of colonneQuery.slice(0, MAX_COLONNE)) creaColonna(c.tipo, c.codice);
   }
   if (domande.length > 0) {
     const insieme = new Set(domande);

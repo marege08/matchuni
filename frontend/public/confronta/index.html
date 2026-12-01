@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <!-- The phone's browser bar takes the page background (app.js keeps it in
      step when the theme is picked with the header button). -->
-<meta name="theme-color" content="#eef0f3" media="(prefers-color-scheme: light)" />
-<meta name="theme-color" content="#0a0d14" media="(prefers-color-scheme: dark)" />
+<meta name="theme-color" content="#f1f5f4" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#0e1716" media="(prefers-color-scheme: dark)" />
 <title>MatchUni · Lavoro e stipendi dopo la laurea, ateneo per ateneo</title>
 <meta name="description" content="Confronta 78 atenei e 5.461 corsi con i dati ufficiali AlmaLaurea: quanti lavorano, quanto guadagnano, quanto si aspetta il primo lavoro. Gratis." />
 <!-- The official address, so search engines do not count the github.io copy
@@ -23,7 +23,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400..800&display=swap" rel="stylesheet" />
+<link rel="icon" href="../favicon.svg" type="image/svg+xml" />
 <link rel="stylesheet" href="../style.css" />
+<link rel="stylesheet" href="confronta.css" />
 <!-- The theme chosen with the header button is applied before the first
      paint, so a dark page never flashes white. Storage can be unavailable;
      the theme then simply follows the system. -->
@@ -45,12 +47,13 @@
 <!-- The header is a bar floating above the page. The comparison is the only
      view, so the navigation holds just the AI and Feedback; on a phone
      Feedback becomes a round button in the bottom right corner (style.css). -->
-<header class="testata">
-  <div class="testata-barra">
-    <div class="marchio">
-      <h1>MatchUni</h1>
-      <p>Confronta i dati dei laureati · Dati ufficiali AlmaLaurea 2025</p>
-    </div>
+<header class="testa">
+  <div class="testa-barra">
+    <a class="testa-logo" href="../"><svg viewBox="196 228 690 626" aria-hidden="true"><path d="M210 356 L540 239 L868 356 L540 473 Z" fill="var(--cap)" stroke="var(--cap)" stroke-width="8" stroke-linejoin="round"/><path d="M854 360 L847 367 L847 527" fill="none" stroke="var(--cap)" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/><path d="M269 469 L402 469 L540 607 L678 469 L810 469 L810 837 L677 837 L677 654 L540 763 L402 654 L402 837 L269 837 Z" fill="var(--emme)" stroke="var(--emme)" stroke-width="10" stroke-linejoin="round"/></svg><span>Match<span class="uni">Uni</span></span></a>
+    <nav class="testa-link" aria-label="Principale">
+      <a href="../#come">Come funziona</a><a href="../#voto">Il voto</a><a href="../#dati">I dati</a><a href="../clash/">Clash</a>
+    </nav>
+    <div class="testa-strumenti">
     <nav class="navigazione" aria-label="Strumenti">
       <button id="apri-ai" class="voce-nav" type="button" aria-haspopup="dialog">
         <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>
@@ -65,22 +68,38 @@
         <span>Feedback</span>
       </a>
     </nav>
-    <!-- Base shows a 0-10 score per question; Completa shows the published
-         values, the question filters and the full table. -->
     <div class="modo">
       <span id="etichetta-base" class="modo-etichetta" data-attiva="true">Base</span>
       <button id="modo" class="interruttore" type="button" role="switch" aria-checked="false"
         aria-labelledby="etichetta-completa"></button>
-      <span id="etichetta-completa" class="modo-etichetta" data-attiva="false">Completa</span>
+      <span id="etichetta-completa" class="modo-etichetta" data-attiva="false">Pro</span>
     </div>
     <button id="tema" class="btn-tema" type="button" aria-label="Passa al tema scuro">
       <svg class="sole" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
       <svg class="luna" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
     </button>
+    </div>
   </div>
 </header>
 
 <main id="contenuto" class="contenitore" tabindex="-1">
+
+  <div class="c-testa">
+    <div>
+      <h1>Confronta i dati dei <span>laureati</span></h1>
+      <p>Dati ufficiali AlmaLaurea 2025.<span class="c-guida"> Scegli un ateneo, un'area o un corso per ogni colonna; ne aggiungi fino a 4 col +.</span></p>
+    </div>
+    <div class="c-arte" aria-hidden="true">
+        <svg class="c-linee" viewBox="0 0 560 250" preserveAspectRatio="xMidYMid meet">
+          <path class="l forte" pathLength="1" stroke="var(--c1)" d="M0 206 C 70 206, 110 130, 190 140 S 320 70, 400 86 S 500 40, 540 28"/>
+          <path class="l forte" pathLength="1" stroke="var(--c2)" d="M0 118 L46 158 L92 112 L138 166 C 210 232, 290 44, 372 122 S 488 196, 540 150"/>
+          <path class="l lieve" pathLength="1" stroke="var(--c3)" d="M0 236 H150 L166 236 L180 204 L198 248 L212 222 L226 236 H560"/>
+          <path class="l lieve" pathLength="1" stroke="var(--c4)" d="M40 24 H120 V46 H210 V14 H300 C 360 14, 360 56, 430 56 H560"/>
+          <path class="l lieve" pathLength="1" stroke="var(--c5)" d="M0 70 C 60 70, 80 30, 120 40 C 160 50, 130 100, 104 84 C 78 68, 170 60, 250 80"/>
+          <circle cx="540" cy="28" r="9" fill="var(--c1)"/><circle cx="540" cy="150" r="9" fill="var(--c2)"/>
+        </svg>
+    </div>
+  </div>
 
   <section id="stato-caricamento" class="banda-stato" role="status" aria-live="polite">
     Caricamento dati in corso…
@@ -96,9 +115,7 @@
     <div id="vista-confronto">
 
     <section class="sezione">
-      <p class="guida"><strong>Scegli cosa confrontare:</strong> un ateneo, un'area
-        o un corso per ogni colonna. Ne aggiungi altre col +.</p>
-      <!-- On a phone each column is a round token with its short label;
+            <!-- On a phone each column is a round token with its short label;
            touching one opens its fields in a pop-up (#dlg-colonna). app.js
            draws the tokens on every redraw; style.css shows them only on a
            phone, and the column boxes below only on a wider screen. -->
@@ -165,7 +182,7 @@
 
     <section class="sezione filtri solo-completa">
       <h2>Campi</h2>
-      <p class="sotto">Le principali sono già scelte. Apri un gruppo per aggiungerne altre.</p>
+      <p class="sotto">Le principali sono già scelte. Cerca un campo o apri un gruppo per aggiungerne altri.</p>
       <div class="opzioni">
         <!-- Selector for the definition of "occupato". It remains hidden until
              the application finds at least two definitions in the database; the
@@ -178,14 +195,15 @@
         <span id="conta-domande" class="conta"></span>
       </div>
       <p id="nota-definizione" class="nota-definizione"></p>
+      <label class="cerca-campi">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="cerca-campi" type="search" autocomplete="off" spellcheck="false"
+          placeholder="Cerca un campo: stipendio, erasmus, fuori corso…" aria-label="Cerca un campo" />
+      </label>
       <div id="accordion-filtri" class="accordion"></div>
     </section>
 
-    <div id="azione-confronta" class="azione solo-completa">
-      <button id="btn-confronta" class="btn-pri btn-grande" type="button">Confronta</button>
-    </div>
-
-    <section id="risultato" class="sezione nascosto solo-completa" aria-labelledby="titolo-tabella">
+    <section id="risultato" class="sezione solo-completa" aria-labelledby="titolo-tabella">
       <div class="testa-tabella">
         <h2 id="titolo-tabella">Tabella completa</h2>
         <!-- Writes the table on screen to a real .xlsx (js/esporta-xlsx.js).
@@ -196,7 +214,7 @@
           <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
         </button>
       </div>
-      <p class="sotto">Ogni domanda scelta sopra, colonna per colonna.</p>
+      <p class="sotto">Ogni campo scelto sopra, colonna per colonna. Si aggiorna da sola a ogni modifica.</p>
       <div class="scroll-tabella">
         <table id="tabella-dati">
           <thead id="tabella-head"></thead>
@@ -208,8 +226,9 @@
            text, including the threshold. -->
       <p id="legenda-campione" class="nota nascosto"></p>
       <p class="nota">
-        In grassetto il valore più alto di ogni riga, che non vuol dire
-        «migliore»: sui tempi per il primo lavoro, per esempio, conta il più basso.
+        Sotto ogni percentuale, una barretta lunga quanto la quota. Più lunga
+        non vuol dire migliore: su «Decisamente no», per esempio, conta la più corta.
+        Passa il mouse su un nome per il testo ufficiale AlmaLaurea, che resta anche nel file Excel.
       </p>
     </section>
 
@@ -223,24 +242,24 @@
 
 <!-- Text on the left, links on the right; on a phone the links go below.
      The licence sentence is the condition for using the data: keep it as is. -->
-<footer class="contenitore piede">
-  <div class="piede-testo">
-    <p>
-      Dati ufficiali <a href="https://www2.almalaurea.it/" target="_blank" rel="noopener">AlmaLaurea</a>
+<footer class="chiusura">
+  <div class="contenitore">
+    <p class="chiusura-parola" aria-hidden="true">MatchUni</p>
+    <div class="chiusura-griglia">
+      <div><a class="chiusura-marchio" href="../"><svg viewBox="196 228 690 626" aria-hidden="true"><path d="M210 356 L540 239 L868 356 L540 473 Z" fill="var(--cap)" stroke="var(--cap)" stroke-width="8" stroke-linejoin="round"/><path d="M854 360 L847 367 L847 527" fill="none" stroke="var(--cap)" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/><path d="M269 469 L402 469 L540 607 L678 469 L810 469 L810 837 L677 837 L677 654 L540 763 L402 654 L402 837 L269 837 Z" fill="var(--emme)" stroke="var(--emme)" stroke-width="10" stroke-linejoin="round"/></svg><span>Match<span class="uni">Uni</span></span></a>
+        <p>Progetto indipendente di uno studente, non affiliato ad AlmaLaurea.</p></div>
+      <div><h2>Pagine</h2><ul><li><a href="../">Home</a></li><li><a href="../clash/">Clash</a></li><li><a href="../#dati">I dati</a></li></ul></div>
+      <div><h2>Contatti</h2><ul><li><a id="piede-chi-siamo" href="#dlg-benvenuto">Chi siamo</a></li>
+        <li><a href="https://github.com/marege08/matchuni" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="mailto:info@matchuni.it?subject=Feedback%20su%20MatchUni">info@matchuni.it</a></li></ul></div>
+    </div>
+    <div class="chiusura-legale">
+      <p>Dati ufficiali <a href="https://www2.almalaurea.it/" target="_blank" rel="noopener">AlmaLaurea</a>
       2025 (Profilo dei laureati e Condizione occupazionale): nessun valore è
-      stimato. Riproduzione a fini non commerciali con citazione della fonte.
-    </p>
-    <p class="nota-piccola">
-      Progetto indipendente di uno studente, non affiliato ad AlmaLaurea · Visite contate in
-      forma anonima con <a href="https://www.goatcounter.com/" target="_blank" rel="noopener">GoatCounter</a>,
-      senza cookie.
-    </p>
+      stimato. Riproduzione a fini non commerciali con citazione della fonte.</p>
+      <p>Visite contate in forma anonima con <a href="https://www.goatcounter.com/" target="_blank" rel="noopener">GoatCounter</a>, senza cookie.</p>
+    </div>
   </div>
-  <p class="piede-link">
-    <a id="piede-chi-siamo" href="#dlg-benvenuto">Chi siamo</a>
-    <a href="https://github.com/marege08/matchuni" target="_blank" rel="noopener">GitHub</a>
-    <a href="mailto:info@matchuni.it?subject=Feedback%20su%20MatchUni">info@matchuni.it</a>
-  </p>
 </footer>
 
 <!-- Welcome note, opened from «Chi siamo» in the first-visit strip or in the

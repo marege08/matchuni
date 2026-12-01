@@ -2,7 +2,7 @@
 <!-- type: software (site-kind software). Lingua: italiano.
      deal: hero centred, nav centre, close word, footer dark, rhythm surface-pairs, buttons tonal, mark stack, grounds none
      moments: line-carries-colour (section #voto)
-     palette cool-grey-cobalt (chiaro) + blue-black-cornflower (scuro, legato al tema 'almalaurea-tema'), font Host Grotesk, raggio soft
+     palette social verde acqua / ambra (chiaro e scuro, tema almalaurea-tema), font Host Grotesk, raggio soft
      Questa pagina e' la porta d'ingresso; lo strumento vive in /confronta/ e non cambia nei numeri. -->
 <html lang="it" data-type="software" data-radius="soft" data-buttons="solid" data-motion>
 <head>
@@ -31,8 +31,8 @@
 <meta property="og:image" content="https://matchuni.it/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#eef0f3" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0a0d14" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f1f5f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e1716" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="https://matchuni.it/">
 <meta name="site-kind" content="software">
 <meta name="page-type" content="software">
@@ -47,33 +47,14 @@
 <link rel="stylesheet" href="assets/icons/icon.css">
 <style>
 :root {
-  --p-bg: #eef0f3; --p-surface: #e2e5ea; --p-ink: #0b0c0e; --p-muted: #434956; /* muted piu' scuro del dealt (#5d6470): il checker chiede 7:1 */
-  --p-accent: #1f2de6; --p-accent-ink: #ffffff; --p-action: #1f2de6; --p-action-ink: #ffffff;
-  --p-inv-bg: #0b0c0e; --p-inv-surface: #17181a; --p-inv-ink: #eef0f3; --p-inv-muted: #8e8f92;
-  --p-inv-accent: #eef0f3; --p-inv-accent-ink: #0b0c0e; --p-inv-action: #eef0f3; --p-inv-action-ink: #0b0c0e;
   --font-display: "Host Grotesk", system-ui, sans-serif;
   --font-text: "Host Grotesk", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   --display-weight: 500;
   --display-tracking: -0.035em;
   --display-tracking-xl: -0.04em;
+  --ground-bg: color-mix(in srgb, var(--p-accent) 14%, var(--p-bg));
 }
-/* tema scuro: stessa chiave dello strumento ('almalaurea-tema'), palette blue-black-cornflower */
-:root[data-tema="scuro"] {
-  --p-bg: #0a0d14; --p-surface: #131824; --p-ink: #e9edf3; --p-muted: #8891a1;
-  --p-accent: #5ab9fc; --p-accent-ink: #0a0d14; --p-action: #5ab9fc; --p-action-ink: #0a0d14;
-  --p-inv-bg: #e9edf3; --p-inv-surface: #d7dbe1; --p-inv-ink: #0a0d14; --p-inv-muted: #54575f;
-  --p-inv-accent: #0a0d14; --p-inv-accent-ink: #e9edf3; --p-inv-action: #0a0d14; --p-inv-action-ink: #e9edf3;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-tema="chiaro"]) {
-    --p-bg: #0a0d14; --p-surface: #131824; --p-ink: #e9edf3; --p-muted: #8891a1;
-    --p-accent: #5ab9fc; --p-accent-ink: #0a0d14; --p-action: #5ab9fc; --p-action-ink: #0a0d14;
-    --p-inv-bg: #e9edf3; --p-inv-surface: #d7dbe1; --p-inv-ink: #0a0d14; --p-inv-muted: #54575f;
-    --p-inv-accent: #0a0d14; --p-inv-accent-ink: #e9edf3; --p-inv-action: #0a0d14; --p-inv-action-ink: #e9edf3;
-  }
-}
-  :root { --ground-bg: color-mix(in srgb, var(--p-accent) 14%, var(--p-bg)); }
 </style>
 <script>document.documentElement.classList.add('m-enter');setTimeout(function(){document.documentElement.classList.add('m-enter-done')},700)</script>
 <script src="assets/backgrounds/backgrounds.js"></script>
@@ -148,12 +129,13 @@
   .clash-tiles h3 { margin: 0; font-size: 18px; }
   .link-btn { background: none; border: 0; padding: 0; font: inherit; color: inherit; text-decoration: underline; cursor: pointer; min-height: 44px; }
 </style>
+<link rel="stylesheet" href="assets/brand.css">
 </head>
 <body>
 <header class="nav">
   <div class="wrap nav__bar">
     <a class="skip-link" href="#top">Vai al contenuto</a>
-    <a class="nav__logo" href="#top"><span class="mark" data-mark="stack" aria-hidden="true"></span>MatchUni</a>
+    <a class="nav__logo" href="#top"><svg class="logo-social" viewBox="196 228 690 626" aria-hidden="true"><path d="M210 356 L540 239 L868 356 L540 473 Z" fill="var(--cap)" stroke="var(--cap)" stroke-width="8" stroke-linejoin="round"/><path d="M854 360 L847 367 L847 527" fill="none" stroke="var(--cap)" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/><path d="M269 469 L402 469 L540 607 L678 469 L810 469 L810 837 L677 837 L677 654 L540 763 L402 654 L402 837 L269 837 Z" fill="var(--emme)" stroke="var(--emme)" stroke-width="10" stroke-linejoin="round"/></svg><span>Match<span class="uni">Uni</span></span></a>
     <nav class="nav__links" id="menu-principale" aria-label="Principale">
       <div class="nav__item"><a class="nav__link" href="#come">Come funziona</a></div>
       <div class="nav__item"><a class="nav__link" href="#voto">Il voto</a></div>
@@ -217,7 +199,7 @@
         </article>
         <article class="card card--row span-4">
           <h3>3. Numeri veri</h3>
-          <p>La vista Completa mostra i valori pubblicati e li esporti in xlsx.</p>
+          <p>La vista Pro mostra i valori pubblicati e li esporti in xlsx.</p>
           <div class="pane" role="img" aria-label="File xlsx con occupati 88,2% e 62,5%">
             <p class="h">confronto.xlsx</p>
             <div class="row"><span class="muted">Occupati</span><b>88,2% · 62,5%</b></div>
@@ -308,7 +290,7 @@
     </div>
     <div class="closing__links">
       <div class="grid">
-        <div class="span-6 stack-4"><a class="footer__mark" href="#top"><span class="mark" data-mark="stack" aria-hidden="true"></span>MatchUni</a><p class="footer__lede">Progetto indipendente di uno studente, non affiliato ad AlmaLaurea.</p></div>
+        <div class="span-6 stack-4"><a class="footer__mark" href="#top"><svg class="logo-social" viewBox="196 228 690 626" aria-hidden="true"><path d="M210 356 L540 239 L868 356 L540 473 Z" fill="var(--cap)" stroke="var(--cap)" stroke-width="8" stroke-linejoin="round"/><path d="M854 360 L847 367 L847 527" fill="none" stroke="var(--cap)" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/><path d="M269 469 L402 469 L540 607 L678 469 L810 469 L810 837 L677 837 L677 654 L540 763 L402 654 L402 837 L269 837 Z" fill="var(--emme)" stroke="var(--emme)" stroke-width="10" stroke-linejoin="round"/></svg><span>Match<span class="uni">Uni</span></span></a><p class="footer__lede">Progetto indipendente di uno studente, non affiliato ad AlmaLaurea.</p></div>
         <div class="span-3 start-7 footer__col"><h3>Pagine</h3><ul><li><a href="confronta/">Confronta</a></li><li><a href="clash/">Clash</a></li><li><a href="#dati">I dati</a></li></ul></div>
         <div class="span-3 footer__col"><h3>Contatti</h3><ul><li><a href="mailto:info@matchuni.it">info@matchuni.it</a></li><li><button class="link-btn" id="tema" type="button">Attiva tema scuro</button></li></ul></div>
       </div>

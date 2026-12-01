@@ -12,7 +12,7 @@ fonte dei dati.
 
 ## Cosa fa
 
-- Metti a confronto due o più atenei / gruppi disciplinari / corsi, colonna per
+- Metti a confronto fino a quattro atenei / gruppi disciplinari / corsi, colonna per
   colonna. I database dei corsi sono uno per ateneo e si scaricano solo quando
   scegli un corso di quell'ateneo.
 - **Vista Base**: sei domande che contano di più per scegliere (quanti lavorano,
@@ -22,13 +22,18 @@ fonte dei dati.
   («meglio di 7 atenei su 10»), colorato a semaforo. Il voto non ha pesi
   nascosti (`js/voto.js`) e non compare quando non sarebbe onesto: campione
   sotto i 40 rispondenti, pochi termini di paragone, valori quasi tutti uguali.
-- **Vista Completa**: i valori pubblicati, con la sintesi delle sei domande sopra
-  la tabella e il nome esatto della domanda AlmaLaurea sotto ogni titolo. Scegli
-  quali delle 115 domande vedere, in sei gruppi (Successo e Percorso, Esperienza
-  Universitaria, Lavoro e Futuro, Dopo la Laurea, Competenze e Ambiente, Profilo
-  Studente). **Dopo la Laurea** è l'indagine sull'occupazione a 1/3/5 anni:
-  tasso di occupazione, retribuzione, tipo di contratto, dove si finisce a
-  lavorare. Il confronto si scarica in Excel.
+- **Vista Pro**: i valori pubblicati, con la sintesi delle sei domande sopra
+  la tabella. Le 115 domande sono cercabili e divise in undici gruppi, dal
+  lavoro e dallo stipendio alla vita universitaria. I nomi brevi hanno il testo
+  ufficiale nel tooltip; le opzioni seguono l'ordine delle schede, con il
+  Totale in testa. La tabella si aggiorna subito a ogni selezione e mostra
+  unità e barrette percentuali, senza indicare il valore più alto come
+  migliore. Il confronto si scarica in Excel con le etichette ufficiali.
+  I link esistenti con `vista=completa` continuano ad aprire Pro.
+- **Clash**: cerca un corso o un ateneo, oppure sfoglia area → corso → griglia
+  dei confronti. Gli ancoraggi `#id` dei video restano validi. Il gruppo viene
+  ricavato dai codici dei corsi: l'aggiornamento dell'elenco video non richiede
+  di aggiungervi metadati. Un eventuale corso sconosciuto resta in «Altri corsi».
 - Per un corso con meno di 40 rispondenti il valore è segnato come **campione
   piccolo**.
 - Per l'occupazione scegli anche **quale definizione di «occupato»** usare —
@@ -94,6 +99,8 @@ python3 tools/genera_nomi_corso.py --da ~/Documents/AlmaLaurea-raccolta-corsi \
     --da ~/Documents/AlmaLaurea-raccolta-ciclo-unico --da ~/Documents/AlmaLaurea-raccolta-magistrali
 python3 tools/genera_termini_paragone.py
 python3 tools/genera_config_filtri.py      # le domande che esistono solo nei corsi
+python3 tools/genera_ordine_opzioni.py     # ordine delle risposte della vista Pro
+python3 tools/genera_gruppi_corso.py       # classificazione dei Clash per area
 ```
 
 **Niente bundler, niente framework.** Sono moduli ES nativi serviti come file:
@@ -248,6 +255,7 @@ la pubblicazione.**
 ```bash
 node backend/tests/test-validatore.mjs   # il "muro" che scarta l'output AI non valido
 node backend/tests/test-voto.mjs         # il voto da 0 a 10, su casi costruiti e su dati veri
+node backend/tests/test-restyle.mjs      # campi Pro, metadati Clash, limite e campioni piccoli
 node backend/tests/test-browser.mjs      # l'app vera, dentro Chrome headless
 
 # le stesse verifiche sul sito gia' pubblicato: e' il modo di sapere che il

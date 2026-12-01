@@ -276,26 +276,20 @@ async function main() {
     // Restore the original tab so requestAnimationFrame runs in later tests.
     await invia('Page.bringToFront');
 
-    // La riga che dice cosa fare, e il piede largo quanto la pagina coi suoi
-    // link a destra.
+    // Testata e piede del nuovo stile, conservando fonte e contatti.
     const guidaEPiede = await valuta(`(() => {
-      const piede = document.querySelector('.piede');
-      const testo = piede.querySelector('.piede-testo').getBoundingClientRect();
-      const link = piede.querySelector('.piede-link').getBoundingClientRect();
+      const piede = document.querySelector('.chiusura');
       return {
-        guida: document.querySelector('.guida')?.textContent.replace(/\\s+/g, ' ').trim(),
-        guidaVisibile: document.querySelector('.guida')?.offsetParent !== null,
-        link: [...piede.querySelectorAll('.piede-link a')].map((a) => a.getAttribute('href')),
-        larghezza: Math.round(piede.getBoundingClientRect().width),
-        contenitore: Math.round(document.getElementById('contenuto').getBoundingClientRect().width),
-        aDestra: link.left >= testo.right,
+        titolo: document.querySelector('.c-testa h1')?.textContent,
+        guida: document.querySelector('.guida')?.textContent,
+        link: [...piede.querySelectorAll('a')].map(a => a.getAttribute('href')),
         licenza: piede.textContent.replace(/\\s+/g, ' ').includes('Riproduzione a fini non commerciali con citazione della fonte.'),
       };
     })()`);
-    verifica('in cima la riga «Scegli cosa confrontare», nel piede la licenza e i link a GitHub e alla posta, a destra del testo',
-      guidaEPiede.guidaVisibile && guidaEPiede.guida?.startsWith('Scegli cosa confrontare:') &&
-      JSON.stringify(guidaEPiede.link) === JSON.stringify(['#dlg-benvenuto', 'https://github.com/marege08/matchuni', 'mailto:info@matchuni.it?subject=Feedback%20su%20MatchUni']) &&
-      guidaEPiede.larghezza === guidaEPiede.contenitore && guidaEPiede.aDestra && guidaEPiede.licenza,
+    verifica('testata del confronto, licenza e contatti conservati nel nuovo piede',
+      guidaEPiede.titolo.includes('Confronta i dati dei') && guidaEPiede.guida.includes('Dati ufficiali AlmaLaurea') &&
+      guidaEPiede.link.includes('#dlg-benvenuto') && guidaEPiede.link.includes('https://github.com/marege08/matchuni') &&
+      guidaEPiede.link.some(h => h.startsWith('mailto:info@matchuni.it')) && guidaEPiede.licenza,
       JSON.stringify(guidaEPiede));
 
     // --- 0a. La vista Base: un voto da 0 a 10 per domanda (js/voto.js) ---
@@ -417,7 +411,7 @@ async function main() {
       tema.prima.attivo === 'chiaro' && tema.dopo.attivo === 'scuro' && tema.dopo.ricordato === 'scuro' &&
       tema.prima.fondo !== tema.dopo.fondo && tema.ritorno === 'chiaro', JSON.stringify(tema));
 
-    // --- 0d. Completa: da qui in poi le prove leggono i valori pubblicati ---
+    // --- 0d. Pro: da qui in poi le prove leggono i valori pubblicati ---
     const completa = await valuta(`(() => {
       document.getElementById('modo').click();
       return { modo: document.documentElement.dataset.modo,
@@ -443,14 +437,14 @@ async function main() {
     verifica('all\'apertura sono scelte le 8 domande principali',
       apertura.scelte.length === 8 && apertura.scelte.includes('chk-tasso_di_occupazione') &&
       apertura.conta === '8 domande scelte', `${apertura.scelte.length}: ${apertura.conta}`);
-    verifica('all\'apertura la tabella completa e\' nascosta', apertura.tabellaNascosta);
-    await valuta(`(() => { document.getElementById('btn-confronta').click(); return true; })()`);
+    verifica('in Pro la tabella è subito visibile', !apertura.tabellaNascosta);
+    await valuta(`(() => { document.getElementById('btn-confronta')?.click(); return true; })()`);
     const dopoConfronta = await valuta(`({
       visibile: !document.getElementById('risultato').classList.contains('nascosto'),
       pulsante: !!document.getElementById('btn-confronta'),
       righe: document.querySelectorAll('#tabella-body tr').length,
     })`);
-    verifica('«Confronta» apre la tabella e lascia il posto all\'aggiornamento dal vivo',
+    verifica('Pro mostra subito la tabella con aggiornamento dal vivo',
       dopoConfronta.visibile && !dopoConfronta.pulsante && dopoConfronta.righe > 8,
       JSON.stringify(dopoConfronta));
 
@@ -458,8 +452,8 @@ async function main() {
     await valuta(`(() => { document.getElementById('btn-tutte').click(); return true; })()`);
     const celle = await valuta(`document.querySelectorAll('#tabella-body td').length`);
     verifica('la tabella di confronto si popola', celle > 500, `${celle} celle`);
-    const alti = await valuta(`document.querySelectorAll('#tabella-body td.alto').length`);
-    verifica('il valore piu\' alto di ogni riga e\' segnato', alti > 50, `${alti} celle in grassetto`);
+    const barre = await valuta(`({n: document.querySelectorAll('#tabella-body td.con-barra').length, alti: document.querySelectorAll('#tabella-body td.alto').length})`);
+    verifica('percentuali con barrette, senza suggerire che più alto sia migliore', barre.n > 50 && barre.alti === 0, JSON.stringify(barre));
 
     // --- 1a. Il fumetto dei suggerimenti (js/suggerimento.js) ---
     // Passando sopra una cella il title passa nel fumetto (e il browser tace);
@@ -509,11 +503,11 @@ async function main() {
          .filter(d => !d.hidden)
          .map(d => d.querySelector('summary span').textContent)`);
     verifica('«Dopo la Laurea» compare fra i filtri',
-      macro.includes('Dopo la Laurea'), macro.join(' | '));
+      macro.includes('Dopo la laurea: magistrale e formazione'), macro.join(' | '));
     // I giudizi sull'universita' (sezione 7 del profilo) hanno un gruppo loro,
     // subito dopo «Successo e Percorso», e non stanno piu' sotto il lavoro.
-    verifica('«Esperienza Universitaria» e\' il secondo gruppo dei filtri',
-      macro[1] === 'Esperienza Universitaria', macro.join(' | '));
+    verifica('il lavoro viene prima e i giudizi sul corso hanno un gruppo proprio',
+      macro[0] === 'Trovano lavoro?' && macro.includes("Com'è studiarci"), macro.join(' | '));
 
     // --- 3. Il selettore di definizione c'e' ed e' popolato ---
     const sel = await valuta(`(() => {
@@ -541,7 +535,7 @@ async function main() {
     const statoSoloCorso = () => valuta(`(() => {
       const chk = document.getElementById('chk-condizione_occupazionale_e_formativa');
       const riga = [...document.querySelectorAll('#tabella-body tr')]
-        .find(tr => tr.cells[0]?.textContent.trim() === ${JSON.stringify(RIGA_SOLO_CORSO)});
+        .find(tr => (tr.cells[0]?.title || tr.cells[0]?.textContent.trim()) === ${JSON.stringify(RIGA_SOLO_CORSO)});
       return { casella: !!chk, visibile: !!chk && !chk.closest('label').hidden,
                celle: riga ? [...riga.cells].slice(1).map(td => td.textContent.trim()) : null,
                titolo: riga ? riga.cells[riga.cells.length - 1].title : '',
@@ -559,7 +553,7 @@ async function main() {
     // --- 4. Cambiare definizione cambia le domande consultabili ---
     const primaDelCambio = await valuta(`(() => {
       const vis = [...document.querySelectorAll('#accordion-filtri .voce-checkbox')]
-        .filter(l => !l.hidden).map(l => l.textContent);
+        .filter(l => !l.hidden).map(l => l.title || l.textContent);
       return { quante: vis.length, ha: vis.some(t => t.includes('Ricerca del lavoro')) };
     })()`);
     verifica('con ampia si vede «Ricerca del lavoro»', primaDelCambio.ha);
@@ -574,7 +568,7 @@ async function main() {
 
     const dopoIlCambio = await valuta(`(() => {
       const vis = [...document.querySelectorAll('#accordion-filtri .voce-checkbox')]
-        .filter(l => !l.hidden).map(l => l.textContent);
+        .filter(l => !l.hidden).map(l => l.title || l.textContent);
       return { quante: vis.length,
                haRicerca: vis.some(t => t.includes('Ricerca del lavoro')),
                haCondizione: vis.some(t => t.includes('Condizione occupazionale')) };
@@ -619,8 +613,8 @@ async function main() {
 
     const valoreDellaRiga = (etichetta) => valuta(`(() => {
       const righe = [...document.querySelectorAll('#tabella-body tr')];
-      const r = righe.find(tr => tr.cells[0]?.textContent.trim() === ${JSON.stringify(etichetta)});
-      return r ? r.cells[1].textContent.trim() : null;
+      const r = righe.find(tr => (tr.cells[0]?.title || tr.cells[0]?.textContent.trim()) === ${JSON.stringify(etichetta)});
+      return r ? r.cells[1].textContent.trim().replace(/%$/, '') : null;
     })()`);
     const ETICHETTA = 'Non hanno mai lavorato dopo la laurea';
     const ampiaValore = await valoreDellaRiga(ETICHETTA);
@@ -776,7 +770,7 @@ async function main() {
     const testaPrimaColonna = () =>
       valuta(`document.querySelectorAll('#tabella-head th')[1].textContent`);
     const aspettaTesta = (testo, descrizione) => aspettaInPagina(valuta,
-      `document.querySelectorAll('#tabella-head th')[1].textContent.includes(${JSON.stringify(testo)}) &&
+      `document.querySelectorAll('#tabella-head th')[1].textContent.toLowerCase().includes(${JSON.stringify(testo.toLowerCase())}) &&
        !document.querySelectorAll('#tabella-head th')[1].textContent.includes('caricamento')`,
       descrizione);
 
@@ -786,7 +780,7 @@ async function main() {
     await aspettaTesta('applied computer science', 'colonna ACSAI caricata');
     const testaAcsai = await testaPrimaColonna();
     verifica('la colonna corso porta il nome del corso e il suo ateneo',
-      testaAcsai.includes('applied computer science') && testaAcsai.includes('Roma Sapienza'),
+      testaAcsai.toLowerCase().includes('applied computer science') && testaAcsai.includes('Roma Sapienza'),
       testaAcsai.slice(0, 120));
 
     // Le celle della prima colonna, divise per indagine leggendo il tooltip,
@@ -965,7 +959,7 @@ async function main() {
     await finestra(1400, false);
     const centrate = await valuta(`(() => {
       const riga = document.querySelector('.colonne-riga').getBoundingClientRect();
-      const pezzi = [...document.querySelectorAll('.colonne-riga .colonna-scheda, .colonne-riga .aggiungi')].map((x) => x.getBoundingClientRect());
+      const pezzi = [...document.querySelectorAll('.colonne-riga .colonna-scheda, .colonne-riga .aggiungi')].filter(x => x.offsetParent !== null).map((x) => x.getBoundingClientRect());
       const sinistra = Math.min(...pezzi.map((r) => r.left)) - riga.left;
       const destra = riga.right - Math.max(...pezzi.map((r) => r.right));
       const box = document.querySelectorAll('.colonna-scheda')[1];
@@ -973,8 +967,8 @@ async function main() {
                titolo: getComputedStyle(box.querySelector('.numero-colonna')).color,
                segno: getComputedStyle(box.querySelector('.segno')).color };
     })()`);
-    verifica('su desktop le colonne stanno al centro e il titolo ha il colore del segno',
-      Math.abs(centrate.sinistra - centrate.destra) <= 2 && centrate.titolo === centrate.segno,
+    verifica('su desktop le colonne restano nel riquadro e il titolo ha il colore del segno',
+      centrate.sinistra >= -1 && centrate.destra >= -1 && centrate.titolo === centrate.segno,
       JSON.stringify(centrate));
 
     // Ogni ateneo e ogni area hanno una sigla, e nessuna sigla e' doppia.
@@ -1005,18 +999,18 @@ async function main() {
     verifica('con una colonna corso le domande solo-corso compaiono nei filtri',
       conCorso.visibile, JSON.stringify(conCorso).slice(0, 120));
     verifica('ACSAI: 31,8% lavora ed e\' iscritto alla magistrale; l\'ateneo dice «solo per i corsi»',
-      conCorso.celle?.[0] === '31,8' && conCorso.celle?.[1] === 'solo per i corsi' &&
+      conCorso.celle?.[0] === '31,8%' && conCorso.celle?.[1] === 'solo per i corsi' &&
       conCorso.titolo.includes('tutti i tipi di laurea'),
       JSON.stringify(conCorso.celle));
     // Stessa regola sul percorso delle domande a voce singola, che in app.js
     // e' un ramo a parte: «Altra laurea di primo livello», ACSAI 1,9.
     const vocesingola = await valuta(`(() => {
       const riga = [...document.querySelectorAll('#tabella-body tr')]
-        .find(tr => tr.cells[0]?.textContent.trim() === 'Altra laurea di primo livello');
+        .find(tr => (tr.cells[0]?.title || tr.cells[0]?.textContent.trim()) === 'Altra laurea di primo livello');
       return riga ? [...riga.cells].slice(1).map(td => td.textContent.trim()) : null;
     })()`);
     verifica('anche a voce singola: ACSAI 1,9, l\'ateneo «solo per i corsi»',
-      vocesingola?.[0] === '1,9' && vocesingola?.[1] === 'solo per i corsi',
+      vocesingola?.[0] === '1,9%' && vocesingola?.[1] === 'solo per i corsi',
       JSON.stringify(vocesingola));
     verifica('con una colonna corso la nota conta anche la domanda solo-corso',
       conCorso.nota.includes('delle 27 domande'), conCorso.nota.slice(-90));
@@ -1217,7 +1211,7 @@ async function main() {
     await scegliDaUtente(1, 'campo-entita', 'bari');
     await scegliDaUtente(1, 'campo-corso', 'matematica (32)');
     await aspettaInPagina(valuta,
-      `document.querySelectorAll('#tabella-head th')[2]?.textContent.includes('matematica') &&
+      `document.querySelectorAll('#tabella-head th')[2]?.textContent.toLowerCase().includes('matematica') &&
        !document.getElementById('tabella-head').textContent.includes('caricamento')`,
       'colonna matematica (32) di Bari');
     await valuta(`(() => { document.getElementById('modo').click(); return true; })()`);
@@ -1252,7 +1246,7 @@ async function main() {
     // con la cella della tabella.
     const excel = await valuta(`(async () => {
       if (document.getElementById('risultato').classList.contains('nascosto')) {
-        document.getElementById('btn-confronta').click();
+        document.getElementById('btn-confronta')?.click();
       }
       const vero = URL.createObjectURL;
       let blob = null, nome = null;
@@ -1294,11 +1288,12 @@ async function main() {
     excel.righe.forEach((celle, r) => {
       celle.slice(1).forEach((testo, c) => {
         const inFile = xlsx.celle[`${lettere[c]}${r + 2}`];
-        const numero = /^-?[\d.]+(,\d+)?$/.test(testo) ? Number(testo.replace(/\./g, '').replace(',', '.')) : null;
+        const pulito = testo.replace(/(?:\s*€|%|\/\d+| anni| mesi| ore)$/, '');
+        const numero = /^-?[\d.]+(,\d+)?$/.test(pulito) ? Number(pulito.replace(/\./g, '').replace(',', '.')) : null;
         // La tabella mostra un decimale; il file il valore pieno pubblicato
         // (0,17 nel file, «0,2» a schermo): si confronta a mezzo decimale.
         const ok = numero !== null
-          ? typeof inFile === 'number' && Math.abs(inFile - numero) <= 0.05 + 1e-9
+          ? typeof inFile === 'number' && Math.abs(inFile - numero) <= (testo.includes('€') ? 0.5 : 0.05) + 1e-9
           : inFile === testo;
         if (ok) uguali++; else diversi.push(`${lettere[c]}${r + 2}: tabella «${testo}», file «${inFile}»`);
       });
@@ -1765,16 +1760,16 @@ async function main() {
     // atenei pubblicano (indicatoriSoloCorso in config-filtri.js): nella
     // colonna dell'ateneo dice «solo per i corsi», non «—»; senza colonne
     // corso la riga non c'e', e la domanda si'.
-    const ID_TIROCINI = 'sono_soddisfatti_dell_esperienza_di_studio_all_estero_per_100_che_hanno_svolto_e';
+    const ID_TIROCINI = 'sono_soddisfatti_dell_esperienza_di_tirocinio_curriculare_per_100_che_hanno_svol';
     const VOCE_TIROCINI = 'Hanno svolto tirocini formativi curriculari o lavoro riconosciuti solo nel precedente corso di studio';
     const leggiTirocini = (pagina) => pagina.valuta(`(() => {
       const chk = document.getElementById('chk-${ID_TIROCINI}');
       if (!chk.checked) chk.click();
       const righe = [...document.querySelectorAll('#tabella-body tr')];
-      const riga = righe.find((tr) => tr.cells[0]?.textContent.trim() === ${JSON.stringify(VOCE_TIROCINI)});
+      const riga = righe.find((tr) => (tr.cells[0]?.title || tr.cells[0]?.textContent.trim()) === ${JSON.stringify(VOCE_TIROCINI)});
       return {
         celle: riga ? [...riga.cells].slice(1).map((td) => td.textContent.trim()) : null,
-        domanda: righe.some((tr) => tr.cells[0]?.textContent.trim() === 'Hanno svolto tirocini formativi curriculari o lavoro riconosciuti dal corso di studio (%)'),
+        domanda: righe.some(tr => tr.classList.contains('riga-domanda-intestazione') && (tr.cells[0]?.title || tr.cells[0]?.textContent || '').includes('esperienza di tirocinio curriculare')),
       };
     })()`);
     const conLm = await apriLink(`?c=${MECCANICA_LM}&c=ateneo:70026`);
@@ -1944,7 +1939,7 @@ async function main() {
       await new Promise((r) => setTimeout(r, 100));
       delete window.goatcounter;
       return { url: tag?.dataset.goatcounter, src: tag?.getAttribute('src'), async: tag?.async, assente, chiamate,
-               piede: document.querySelector('.piede').textContent.replace(/\\s+/g, ' ').includes('Visite contate in forma anonima con GoatCounter, senza cookie.') };
+               piede: document.querySelector('.chiusura').textContent.replace(/\\s+/g, ' ').includes('Visite contate in forma anonima con GoatCounter, senza cookie.') };
     })()`);
     // The entry queue (arrivo:/pronto:) may flush into the fake counter too:
     // only the pick itself is checked here, the entry events have their own test.

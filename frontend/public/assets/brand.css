@@ -1,0 +1,27 @@
+/* Identità MatchUni: logo social e palette verde acqua / ambra. */
+:root {
+  --p-bg: #f1f5f4; --p-surface: #e2ebe9; --p-ink: #0e1716; --p-muted: #3e504d;
+  --p-accent: #1b857e; --p-accent-ink: #ffffff; --p-action: #eca45c; --p-action-ink: #0e1716;
+  --p-inv-bg: #0e1716; --p-inv-surface: #15211f; --p-inv-ink: #e8f0ee; --p-inv-muted: #93a8a4;
+  --p-inv-accent: #4fc2bb; --p-inv-accent-ink: #0e1716; --p-inv-action: #eca45c; --p-inv-action-ink: #0e1716;
+  --emme: #4fc2bb; --cap: #eca45c; --uni: #1b857e; --uni-inv: #4fc2bb;
+}
+:root[data-tema="scuro"] {
+  --p-bg: #0e1716; --p-surface: #15211f; --p-ink: #e8f0ee; --p-muted: #93a8a4;
+  --p-accent: #4fc2bb; --p-accent-ink: #0e1716; --p-action: #eca45c; --p-action-ink: #0e1716;
+  --p-inv-bg: #e8f0ee; --p-inv-surface: #d5e0dd; --p-inv-ink: #0e1716; --p-inv-muted: #4b5d5a;
+  --p-inv-accent: #0e1716; --p-inv-accent-ink: #e8f0ee; --p-inv-action: #0e1716; --p-inv-action-ink: #e8f0ee;
+  --emme: #4fc2bb; --cap: #eca45c; --uni: #4fc2bb; --uni-inv: #1b857e;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema="chiaro"]) {
+  --p-bg: #0e1716; --p-surface: #15211f; --p-ink: #e8f0ee; --p-muted: #93a8a4;
+  --p-accent: #4fc2bb; --p-accent-ink: #0e1716; --p-action: #eca45c; --p-action-ink: #0e1716;
+  --p-inv-bg: #e8f0ee; --p-inv-surface: #d5e0dd; --p-inv-ink: #0e1716; --p-inv-muted: #4b5d5a;
+  --p-inv-accent: #0e1716; --p-inv-accent-ink: #e8f0ee; --p-inv-action: #0e1716; --p-inv-action-ink: #e8f0ee;
+  --emme: #4fc2bb; --cap: #eca45c; --uni: #4fc2bb; --uni-inv: #1b857e;
+  }
+}
+.logo-social { height: 1.5em; width: auto; margin-right: .45em; vertical-align: -0.2em; flex: none; }
+.nav__logo .uni, .footer__mark .uni { color: var(--uni); }
+footer .footer__mark .uni { color: var(--uni-inv); }
