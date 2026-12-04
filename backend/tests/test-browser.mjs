@@ -281,7 +281,7 @@ async function main() {
       const piede = document.querySelector('.chiusura');
       return {
         titolo: document.querySelector('.c-testa h1')?.textContent,
-        guida: document.querySelector('.guida')?.textContent,
+        guida: document.querySelector('.c-testa p')?.textContent,
         link: [...piede.querySelectorAll('a')].map(a => a.getAttribute('href')),
         licenza: piede.textContent.replace(/\\s+/g, ' ').includes('Riproduzione a fini non commerciali con citazione della fonte.'),
       };
@@ -1168,7 +1168,7 @@ async function main() {
                avvisiVisibili: !document.getElementById('avvisi').classList.contains('nascosto') };
     })()`);
     verifica('le tendine portano al confronto con corso, ateneo e area',
-      tuttoConfronto.th[0].includes('applied computer science') &&
+      tuttoConfronto.th[0].toLowerCase().includes('applied computer science') &&
       tuttoConfronto.th[1].includes('Roma Sapienza') &&
       tuttoConfronto.th[2].includes('Informatica e Tecnologie ICT'),
       JSON.stringify(tuttoConfronto.th).slice(0, 200));
@@ -1444,21 +1444,44 @@ async function main() {
       setTimeout(() => { window.goatcounter = { count: (o) => window.__eventi.push(o.path) }; }, 1000);
     ` });
     const catalogo = await apriScheda(new URL('../clash/', INDIRIZZO).href);
-    await aspettaInPagina(catalogo.valuta, `document.querySelectorAll('.clash-riquadro').length > 0`, 'catalogo Clash');
+    // Dal rinnovo del 1 dic 2026 (75bb785) il catalogo è un albero: «Appena
+    // usciti» (i primi 4), poi area → corso → schede `a.cc`. Ogni Clash si
+    // raggiunge aprendo la sua area e il suo corso, e ci compare una volta sola.
+    await aspettaInPagina(catalogo.valuta, `document.querySelectorAll('#ch-ultimi .cc').length > 0 && document.querySelectorAll('#ch-aree .ch-area').length > 0`, 'catalogo Clash');
     const voci = await catalogo.valuta(`(async () => (await (await fetch('elenco.json')).json()).clash)()`);
-    const links = await catalogo.valuta(`[...document.querySelectorAll('.clash-riquadro')].map(a => ({ id: a.id, href: a.href }))`);
-    verifica('catalogo: un riquadro per voce, nello stesso ordine', links.length === voci.length && links.every((l, i) => l.id === voci[i].id));
-    for (const [i, link] of links.entries()) {
+    const coppia = (c) => [c.a, c.b].map(x => `corso:${x.ateneo}:${x.corso}`);
+    const ultimi = await catalogo.valuta(`[...document.querySelectorAll('#ch-ultimi .cc')].map(a => new URL(a.href).searchParams.getAll('c'))`);
+    verifica('catalogo: «Appena usciti» sono i primi 4 dell\'elenco, nello stesso ordine',
+      JSON.stringify(ultimi) === JSON.stringify(voci.slice(0, 4).map(coppia)), JSON.stringify(ultimi).slice(0, 200));
+    const links = await catalogo.valuta(`(() => {
+      const visti = [];
+      for (const area of document.querySelectorAll('#ch-aree .ch-area')) {
+        if (area.getAttribute('aria-pressed') !== 'true') area.click();
+        for (const corso of document.querySelectorAll('#ch-corsi .ch-corso')) {
+          corso.click();
+          for (const a of document.querySelectorAll('#ch-griglia .cc')) visti.push({ id: a.id, href: a.href });
+        }
+      }
+      return visti;
+    })()`);
+    const perId = new Map(voci.map(c => [c.id, c]));
+    const ids = links.map(l => l.id);
+    verifica('catalogo: ogni Clash dell\'elenco sta una volta sola nel suo corso',
+      links.length === voci.length && new Set(ids).size === ids.length && ids.every(id => perId.has(id)),
+      `${links.length} schede su ${voci.length} voci`);
+    for (const link of links) {
       const pagina = await apriPronta(link.href);
       const codici = await pagina.valuta(`new URLSearchParams(location.search).getAll('c')`);
-      verifica(`Clash ${link.id}: due colonne corrette`, JSON.stringify(codici) === JSON.stringify([voci[i].a, voci[i].b].map(c => `corso:${c.ateneo}:${c.corso}`)));
+      verifica(`Clash ${link.id}: due colonne corrette`, perId.has(link.id) && JSON.stringify(codici) === JSON.stringify(coppia(perId.get(link.id))));
       pagina.chiudi();
     }
     const filtrati = await catalogo.valuta(`(() => {
       const input = document.getElementById('clash-cerca'); input.value = 'SAPIÉNZA'; input.dispatchEvent(new Event('input'));
-      return [...document.querySelectorAll('.clash-riquadro')].filter(a => !a.hidden).map(a => a.id);
+      return [...document.querySelectorAll('#ch-ris .cc')].map(a => new URL(a.href).searchParams.getAll('c'));
     })()`);
-    verifica('ricerca ignora maiuscole e accenti', JSON.stringify(filtrati) === JSON.stringify(voci.filter(c => /sapienza/i.test(c.a.nome + c.b.nome)).map(c => c.id)));
+    verifica('ricerca ignora maiuscole e accenti',
+      filtrati.length > 0 && JSON.stringify(filtrati) === JSON.stringify(voci.filter(c => /sapienza/i.test(`${c.titolo} ${c.a.nome} ${c.b.nome} ${c.tipo}`)).map(coppia)),
+      `${filtrati.length} trovati`);
     catalogo.chiudi();
     const vuotoTel = await caricaSuTelefono('');
     await aspettaInPagina(telefono.valuta, `window.__eventi.includes('pronto:esempio')`, 'evento esempio pronto');
