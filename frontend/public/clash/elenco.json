@@ -1,6 +1,102 @@
 {
  "clash": [
   {
+   "id": "informatica-bari-torino",
+   "titolo": "Informatica",
+   "tipo": "triennale",
+   "uscito": "2026-12-04T12:12:07+0000",
+   "a": {
+    "nome": "Bari",
+    "ateneo": "70002",
+    "corso": "0720106203100010"
+   },
+   "b": {
+    "nome": "UniTo",
+    "ateneo": "70031",
+    "corso": "0010106203100004"
+   }
+  },
+  {
+   "id": "ingegneria-meccanica-sapienza-poliba",
+   "titolo": "Ingegneria meccanica",
+   "tipo": "triennale",
+   "uscito": "2026-12-04T11:10:07+0000",
+   "a": {
+    "nome": "Sapienza",
+    "ateneo": "70026",
+    "corso": "0580106200900012"
+   },
+   "b": {
+    "nome": "Poliba",
+    "ateneo": "70048",
+    "corso": "0720206200900002"
+   }
+  },
+  {
+   "id": "agraria-firenze-padova",
+   "titolo": "Scienze agrarie",
+   "tipo": "triennale",
+   "uscito": "2026-12-04T10:08:08+0000",
+   "a": {
+    "nome": "Firenze",
+    "ateneo": "70010",
+    "corso": "0480106202500006"
+   },
+   "b": {
+    "nome": "Padova",
+    "ateneo": "70019",
+    "corso": "0280106202500002"
+   }
+  },
+  {
+   "id": "ingegneria-meccanica-bologna-poliba",
+   "titolo": "Ingegneria meccanica",
+   "tipo": "triennale",
+   "uscito": "2026-12-03T12:06:08+0000",
+   "a": {
+    "nome": "Bologna",
+    "ateneo": "70003",
+    "corso": "0370106200900006"
+   },
+   "b": {
+    "nome": "Poliba",
+    "ateneo": "70048",
+    "corso": "0720206200900002"
+   }
+  },
+  {
+   "id": "chimica-genova-sapienza",
+   "titolo": "Chimica",
+   "tipo": "triennale",
+   "uscito": "2026-12-03T10:00:07+0000",
+   "a": {
+    "nome": "Genova",
+    "ateneo": "70011",
+    "corso": "0100106202700001"
+   },
+   "b": {
+    "nome": "Sapienza",
+    "ateneo": "70026",
+    "corso": "0580106202700001"
+   }
+  },
+  {
+   "id": "ingegneria-elettronica-parma-poliba",
+   "titolo": "Ingegneria elettronica",
+   "tipo": "triennale",
+   "uscito": "2026-12-02T15:21:01+0000",
+   "a": {
+    "nome": "Parma",
+    "ateneo": "70021",
+    "corso": "0340106200800003"
+   },
+   "b": {
+    "nome": "Poliba",
+    "ateneo": "70048",
+    "corso": "0720206200800002"
+   }
+  },
+  {
    "id": "matematica-magistrale-genova-milano",
    "titolo": "Matematica magistrale",
    "tipo": "magistrale",
@@ -142,6 +238,22 @@
     "nome": "Bari",
     "ateneo": "70002",
     "corso": "0720106203100010"
+   }
+  },
+  {
+   "id": "ingegneria-biomedica-magistrale",
+   "titolo": "Biomedica magistrale",
+   "tipo": "magistrale",
+   "uscito": "2026-11-28T13:30:08+0000",
+   "a": {
+    "nome": "Padova",
+    "ateneo": "70019",
+    "corso": "0280107302200001"
+   },
+   "b": {
+    "nome": "Poliba",
+    "ateneo": "70048",
+    "corso": "0720207302200001"
    }
   },
   {
