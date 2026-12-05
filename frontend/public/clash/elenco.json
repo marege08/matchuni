@@ -1,6 +1,38 @@
 {
  "clash": [
   {
+   "id": "formazione-primaria-roma",
+   "titolo": "Formazione primaria",
+   "tipo": "ciclo unico",
+   "uscito": "2026-12-05T11:17:08+0000",
+   "a": {
+    "nome": "Sapienza",
+    "ateneo": "70026",
+    "corso": "0580107312000001"
+   },
+   "b": {
+    "nome": "Roma Tre",
+    "ateneo": "70117",
+    "corso": "0580707312000001"
+   }
+  },
+  {
+   "id": "architettura-firenze-polito",
+   "titolo": "Architettura",
+   "tipo": "triennale",
+   "uscito": "2026-12-05T10:15:09+0000",
+   "a": {
+    "nome": "Firenze",
+    "ateneo": "70010",
+    "corso": "0480106201700001"
+   },
+   "b": {
+    "nome": "PoliTo",
+    "ateneo": "70032",
+    "corso": "0010206201700001"
+   }
+  },
+  {
    "id": "informatica-bari-torino",
    "titolo": "Informatica",
    "tipo": "triennale",
