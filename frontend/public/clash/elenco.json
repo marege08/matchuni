@@ -1,6 +1,22 @@
 {
  "clash": [
   {
+   "id": "lingue-toscana",
+   "titolo": "Lingue",
+   "tipo": "triennale",
+   "uscito": "2026-12-07T10:27:06+0000",
+   "a": {
+    "nome": "Pisa",
+    "ateneo": "70024",
+    "corso": "0500106201100001"
+   },
+   "b": {
+    "nome": "Firenze",
+    "ateneo": "70010",
+    "corso": "0480106201100002"
+   }
+  },
+  {
    "id": "scienze-ambientali-genova-bologna",
    "titolo": "Scienze ambientali",
    "tipo": "triennale",
