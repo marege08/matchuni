@@ -1,6 +1,22 @@
 {
  "clash": [
   {
+   "id": "scienze-ambientali-genova-bologna",
+   "titolo": "Scienze ambientali",
+   "tipo": "triennale",
+   "uscito": "2026-12-06T10:21:06+0000",
+   "a": {
+    "nome": "Genova",
+    "ateneo": "70011",
+    "corso": "0100106203200001"
+   },
+   "b": {
+    "nome": "Bologna",
+    "ateneo": "70003",
+    "corso": "0370106203200001"
+   }
+  },
+  {
    "id": "formazione-primaria-roma",
    "titolo": "Formazione primaria",
    "tipo": "ciclo unico",
