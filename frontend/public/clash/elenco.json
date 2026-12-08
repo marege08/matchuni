@@ -17,6 +17,22 @@
    }
   },
   {
+   "id": "economia-bologna-statale",
+   "titolo": "Scienze economiche",
+   "tipo": "triennale",
+   "uscito": "2026-12-06T11:24:07+0000",
+   "a": {
+    "nome": "Bologna",
+    "ateneo": "70003",
+    "corso": "0370106203300002"
+   },
+   "b": {
+    "nome": "Statale",
+    "ateneo": "70015",
+    "corso": "0150106201800001"
+   }
+  },
+  {
    "id": "scienze-ambientali-genova-bologna",
    "titolo": "Scienze ambientali",
    "tipo": "triennale",
