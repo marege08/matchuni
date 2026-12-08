@@ -1,6 +1,22 @@
 {
  "clash": [
   {
+   "id": "ingegneria-materiali-trento-polito",
+   "titolo": "Materiali magistrale",
+   "tipo": "magistrale",
+   "uscito": "2026-12-08T12:41:06+0000",
+   "a": {
+    "nome": "Trento",
+    "ateneo": "70062",
+    "corso": "0220107313700001"
+   },
+   "b": {
+    "nome": "PoliTo",
+    "ateneo": "70032",
+    "corso": "0010207305400001"
+   }
+  },
+  {
    "id": "lingue-toscana",
    "titolo": "Lingue",
    "tipo": "triennale",
