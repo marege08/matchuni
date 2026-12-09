@@ -1,6 +1,54 @@
 {
  "clash": [
   {
+   "id": "ingegneria-aerospaziale-sapienza-padova",
+   "titolo": "Ingegneria aerospaziale",
+   "tipo": "triennale",
+   "uscito": "2026-12-09T12:47:06+0000",
+   "a": {
+    "nome": "Sapienza",
+    "ateneo": "70026",
+    "corso": "0580106200900003"
+   },
+   "b": {
+    "nome": "Padova",
+    "ateneo": "70019",
+    "corso": "0280106200900004"
+   }
+  },
+  {
+   "id": "veterinaria-perugia-bologna",
+   "titolo": "Medicina veterinaria",
+   "tipo": "ciclo unico",
+   "uscito": "2026-12-09T11:45:07+0000",
+   "a": {
+    "nome": "Perugia",
+    "ateneo": "70023",
+    "corso": "0540107304300001"
+   },
+   "b": {
+    "nome": "Bologna",
+    "ateneo": "70003",
+    "corso": "0370107304300001"
+   }
+  },
+  {
+   "id": "educazione-tv-roma-tre",
+   "titolo": "Scienze dell'educazione",
+   "tipo": "triennale",
+   "uscito": "2026-12-09T10:43:06+0000",
+   "a": {
+    "nome": "Tor Vergata",
+    "ateneo": "70027",
+    "corso": "0580206201900002"
+   },
+   "b": {
+    "nome": "Roma Tre",
+    "ateneo": "70117",
+    "corso": "0580706201900002"
+   }
+  },
+  {
    "id": "ingegneria-materiali-trento-polito",
    "titolo": "Materiali magistrale",
    "tipo": "magistrale",
