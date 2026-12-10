@@ -1,6 +1,54 @@
 {
  "clash": [
   {
+   "id": "chimica-camerino-sapienza",
+   "titolo": "Chimica",
+   "tipo": "triennale",
+   "uscito": "2026-12-10T15:48:07+0000",
+   "a": {
+    "nome": "Camerino",
+    "ateneo": "70006",
+    "corso": "0430206202700001"
+   },
+   "b": {
+    "nome": "Sapienza",
+    "ateneo": "70026",
+    "corso": "0580106202700001"
+   }
+  },
+  {
+   "id": "ingegneria-elettronica-genova-polito",
+   "titolo": "Ingegneria elettronica",
+   "tipo": "triennale",
+   "uscito": "2026-12-10T14:46:12+0000",
+   "a": {
+    "nome": "Genova",
+    "ateneo": "70011",
+    "corso": "0100106200800005"
+   },
+   "b": {
+    "nome": "PoliTo",
+    "ateneo": "70032",
+    "corso": "0010206200800008"
+   }
+  },
+  {
+   "id": "ingegneria-informatica-pisa-poliba",
+   "titolo": "Ingegneria informatica",
+   "tipo": "triennale",
+   "uscito": "2026-12-10T14:23:14+0000",
+   "a": {
+    "nome": "Pisa",
+    "ateneo": "70024",
+    "corso": "0500106200800003"
+   },
+   "b": {
+    "nome": "Poliba",
+    "ateneo": "70048",
+    "corso": "0720206200800001"
+   }
+  },
+  {
    "id": "ingegneria-aerospaziale-sapienza-padova",
    "titolo": "Ingegneria aerospaziale",
    "tipo": "triennale",
