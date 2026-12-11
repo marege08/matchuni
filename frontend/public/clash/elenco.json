@@ -1,6 +1,38 @@
 {
  "clash": [
   {
+   "id": "ingegneria-matematica-polito-padova",
+   "titolo": "Ingegneria matematica magistrale",
+   "tipo": "magistrale",
+   "uscito": "2026-12-11T20:43:51+0000",
+   "a": {
+    "nome": "PoliTo",
+    "ateneo": "70032",
+    "corso": "0010207304500001"
+   },
+   "b": {
+    "nome": "Padova",
+    "ateneo": "70019",
+    "corso": "0280107304500001"
+   }
+  },
+  {
+   "id": "informatica-trento-bologna",
+   "titolo": "Informatica",
+   "tipo": "triennale",
+   "uscito": "2026-12-11T20:22:03+0000",
+   "a": {
+    "nome": "Trento",
+    "ateneo": "70062",
+    "corso": "0220106203100002"
+   },
+   "b": {
+    "nome": "Bologna",
+    "ateneo": "70003",
+    "corso": "0370106203100002"
+   }
+  },
+  {
    "id": "chimica-camerino-sapienza",
    "titolo": "Chimica",
    "tipo": "triennale",
