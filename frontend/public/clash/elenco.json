@@ -1,6 +1,22 @@
 {
  "clash": [
   {
+   "id": "ingegneria-meccanica-magistrale-palermo-polito",
+   "titolo": "Meccanica magistrale",
+   "tipo": "magistrale",
+   "uscito": "2026-12-12T18:46:05+0000",
+   "a": {
+    "nome": "Palermo",
+    "ateneo": "70020",
+    "corso": "0820107303400001"
+   },
+   "b": {
+    "nome": "PoliTo",
+    "ateneo": "70032",
+    "corso": "0010207303400001"
+   }
+  },
+  {
    "id": "ingegneria-matematica-polito-padova",
    "titolo": "Ingegneria matematica magistrale",
    "tipo": "magistrale",
