@@ -1,6 +1,22 @@
 {
  "clash": [
   {
+   "id": "medicina-vanvitelli-federico",
+   "titolo": "Medicina",
+   "tipo": "ciclo unico",
+   "uscito": "2026-12-13T20:24:03+0000",
+   "a": {
+    "nome": "Vanvitelli",
+    "ateneo": "70049",
+    "corso": "0630607304200001"
+   },
+   "b": {
+    "nome": "Federico II",
+    "ateneo": "70018",
+    "corso": "0630107304200002"
+   }
+  },
+  {
    "id": "ingegneria-meccanica-magistrale-palermo-polito",
    "titolo": "Meccanica magistrale",
    "tipo": "magistrale",
