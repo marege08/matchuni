@@ -1,6 +1,22 @@
 {
  "clash": [
   {
+   "id": "fisica-pisa-laquila",
+   "titolo": "Fisica",
+   "tipo": "triennale",
+   "uscito": "2026-12-14T11:29:18+0000",
+   "a": {
+    "nome": "Pisa",
+    "ateneo": "70024",
+    "corso": "0500106203000002"
+   },
+   "b": {
+    "nome": "L'Aquila",
+    "ateneo": "70055",
+    "corso": "0660106203000001"
+   }
+  },
+  {
    "id": "medicina-vanvitelli-federico",
    "titolo": "Medicina",
    "tipo": "ciclo unico",
