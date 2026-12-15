@@ -1,6 +1,70 @@
 {
  "clash": [
   {
+   "id": "ingegneria-meccanica-palermo-sapienza",
+   "titolo": "Ingegneria meccanica",
+   "tipo": "triennale",
+   "uscito": "2026-12-15T16:00:29+0000",
+   "a": {
+    "nome": "Palermo",
+    "ateneo": "70020",
+    "corso": "0820106200900003"
+   },
+   "b": {
+    "nome": "Sapienza",
+    "ateneo": "70026",
+    "corso": "0580106200900012"
+   }
+  },
+  {
+   "id": "ingegneria-aerospaziale-pisa-bologna",
+   "titolo": "Aerospaziale magistrale",
+   "tipo": "magistrale",
+   "uscito": "2026-12-15T16:00:27+0000",
+   "a": {
+    "nome": "Pisa",
+    "ateneo": "70024",
+    "corso": "0500107302100001"
+   },
+   "b": {
+    "nome": "Bologna",
+    "ateneo": "70003",
+    "corso": "0370107302100001"
+   }
+  },
+  {
+   "id": "ingegneria-meccanica-salerno-polito",
+   "titolo": "Ingegneria meccanica",
+   "tipo": "triennale",
+   "uscito": "2026-12-15T16:00:21+0000",
+   "a": {
+    "nome": "Salerno",
+    "ateneo": "70028",
+    "corso": "0650106200900001"
+   },
+   "b": {
+    "nome": "PoliTo",
+    "ateneo": "70032",
+    "corso": "0010206200900014"
+   }
+  },
+  {
+   "id": "odontoiatria-torino-bologna",
+   "titolo": "Odontoiatria",
+   "tipo": "ciclo unico",
+   "uscito": "2026-12-14T12:40:07+0000",
+   "a": {
+    "nome": "UniTo",
+    "ateneo": "70031",
+    "corso": "0010107304700001"
+   },
+   "b": {
+    "nome": "Bologna",
+    "ateneo": "70003",
+    "corso": "0370107304700001"
+   }
+  },
+  {
    "id": "fisica-pisa-laquila",
    "titolo": "Fisica",
    "tipo": "triennale",
