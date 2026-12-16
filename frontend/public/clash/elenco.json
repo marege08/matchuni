@@ -1,6 +1,54 @@
 {
  "clash": [
   {
+   "id": "geologia-roma-tre-sapienza",
+   "titolo": "Geologia",
+   "tipo": "triennale",
+   "uscito": "2026-12-16T15:32:07+0000",
+   "a": {
+    "nome": "Roma Tre",
+    "ateneo": "70117",
+    "corso": "0580706203400001"
+   },
+   "b": {
+    "nome": "Sapienza",
+    "ateneo": "70026",
+    "corso": "0580106203400001"
+   }
+  },
+  {
+   "id": "lingue-genova-torino",
+   "titolo": "Lingue",
+   "tipo": "triennale",
+   "uscito": "2026-12-16T15:30:05+0000",
+   "a": {
+    "nome": "Genova",
+    "ateneo": "70011",
+    "corso": "0100106201100001"
+   },
+   "b": {
+    "nome": "UniTo",
+    "ateneo": "70031",
+    "corso": "0010106201100001"
+   }
+  },
+  {
+   "id": "ingegneria-informatica-pisa-parma",
+   "titolo": "Ingegneria informatica",
+   "tipo": "triennale",
+   "uscito": "2026-12-16T15:00:09+0000",
+   "a": {
+    "nome": "Pisa",
+    "ateneo": "70024",
+    "corso": "0500106200800003"
+   },
+   "b": {
+    "nome": "Parma",
+    "ateneo": "70021",
+    "corso": "0340106200800003"
+   }
+  },
+  {
    "id": "ingegneria-meccanica-palermo-sapienza",
    "titolo": "Ingegneria meccanica",
    "tipo": "triennale",
