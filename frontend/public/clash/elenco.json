@@ -1,6 +1,38 @@
 {
  "clash": [
   {
+   "id": "ingegneria-informatica-salerno-poliba",
+   "titolo": "Ingegneria informatica",
+   "tipo": "triennale",
+   "uscito": "2026-12-17T16:55:14+0000",
+   "a": {
+    "nome": "Salerno",
+    "ateneo": "70028",
+    "corso": "0650106200800001"
+   },
+   "b": {
+    "nome": "Poliba",
+    "ateneo": "70048",
+    "corso": "0720206200800001"
+   }
+  },
+  {
+   "id": "ingegneria-elettrica-poliba-polito",
+   "titolo": "Elettrica magistrale",
+   "tipo": "magistrale",
+   "uscito": "2026-12-17T16:50:00+0000",
+   "a": {
+    "nome": "Poliba",
+    "ateneo": "70048",
+    "corso": "0720207302900001"
+   },
+   "b": {
+    "nome": "PoliTo",
+    "ateneo": "70032",
+    "corso": "0010207302900002"
+   }
+  },
+  {
    "id": "geologia-roma-tre-sapienza",
    "titolo": "Geologia",
    "tipo": "triennale",
