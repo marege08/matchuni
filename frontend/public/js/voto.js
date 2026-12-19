@@ -25,6 +25,14 @@ export const SOGLIA_RISPONDENTI = 40;
 // the sample is small.
 export const SOGLIA_MAGISTRALI = 15;
 
+// Every single course (Mare, 19 dic 2026): niche courses such as ACSAI have few
+// graduates and are often admission-limited, so a small sample must not keep
+// the user from seeing the data. A course gets a score from this many
+// respondents, for every degree type; between this and SOGLIA_RISPONDENTI the
+// page warns that the sample is small. The courses a score is ranked against
+// keep their own threshold (40, or SOGLIA_MAGISTRALI for master's courses).
+export const SOGLIA_CORSI = 15;
+
 /** Comparable sheets needed for a rank to mean something: all 15 groups qualify. */
 export const MIN_TERMINI = 15;
 

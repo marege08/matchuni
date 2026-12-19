@@ -36,7 +36,7 @@ import {
   formattaConUnita,
   etichetteScala,
 } from './indicatori-chiave.js';
-import { calcolaVoto, fraseVoto, SOGLIA_RISPONDENTI, SOGLIA_MAGISTRALI } from './voto.js';
+import { calcolaVoto, fraseVoto, SOGLIA_RISPONDENTI, SOGLIA_MAGISTRALI, SOGLIA_CORSI } from './voto.js';
 import { TERMINI_PARAGONE } from './termini-paragone.js';
 import { creaTendina, potenziaSelect } from './tendina.js';
 import { creaXlsx } from './esporta-xlsx.js';
@@ -362,16 +362,16 @@ function fonteCorso(colonna) {
 const NOMI_LAUREA = { triennale: 'triennali', 'ciclo-unico': 'a ciclo unico', magistrale: 'magistrali' };
 
 /**
- * Returns the respondents a column needs for a score: fewer for a master's
- * course (SOGLIA_MAGISTRALI in js/voto.js), which renderSenzaVoti() then
- * flags as a small sample when it stays below SOGLIA_CAMPIONE_PICCOLO.
+ * Returns the respondents a column needs for a score: fewer for a single
+ * course of any degree type (SOGLIA_CORSI in js/voto.js), which
+ * renderSenzaVoti() then flags as a small sample when it stays below
+ * SOGLIA_CAMPIONE_PICCOLO. Universities and areas keep SOGLIA_CAMPIONE_PICCOLO.
  *
  * @param {{tipo:string,codice:string}} colonna - Comparison column.
  * @returns {number} Threshold.
  */
 function sogliaVoto(colonna) {
-  return colonna.tipo === 'corso' && tipoDiLaurea(colonna) === 'magistrale'
-    ? SOGLIA_MAGISTRALI : SOGLIA_CAMPIONE_PICCOLO;
+  return colonna.tipo === 'corso' ? SOGLIA_CORSI : SOGLIA_CAMPIONE_PICCOLO;
 }
 
 /** The note a course menu shows next to a course name, by degree type. */
@@ -2237,7 +2237,7 @@ const DOMANDE_INDAGINE = {
  * Respondents are counted per survey, so a column lacks either every score of
  * a survey or none: the line names the surveys, with their respondents.
  *
- * A master's course gets scores from SOGLIA_MAGISTRALI respondents, fewer than
+ * A course gets scores from SOGLIA_CORSI respondents, fewer than
  * SOGLIA_CAMPIONE_PICCOLO: for a survey in between, its line says that the
  * scores rest on few respondents.
  *
@@ -2254,7 +2254,7 @@ function renderSenzaVoti(datiPerColonna, righe) {
       if (segno) pochi.set(segno.dataset.indagine, Number(segno.dataset.rispondenti));
     }
     const soglia = sogliaVoto(colonna);
-    // Surveys scored on fewer respondents than usual (master's courses only).
+    // Surveys scored on fewer respondents than usual (single courses only).
     const cautela = new Map();
     if (soglia < SOGLIA_CAMPIONE_PICCOLO && !inCaricamento && !colonna.errore) {
       for (const i of indagini) {

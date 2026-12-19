@@ -1175,22 +1175,22 @@ async function main() {
     verifica('la scheda del corso non c\'e\' piu\': ne\' voce di navigazione ne\' link dalla colonna',
       !tuttoConfronto.navScheda && !tuttoConfronto.linkScheda, JSON.stringify(tuttoConfronto).slice(0, 80));
     // I voti dello stesso confronto: ACSAI fra i 38 triennali di Informatica
-    // (sul lavoro 22 intervistati: pochi dati), Sapienza fra gli atenei,
-    // l'area fra le aree.
+    // (sul lavoro 22 intervistati: da 15 un corso ha il voto, con l'avviso
+    // sotto i 40), Sapienza fra gli atenei, l'area fra le aree.
     const votiMisti = await valuta(`({ voti: ${votiDi('#griglia-voti')},
       variante: document.querySelector('#griglia-voti .voti-riga[data-indicatore="occupati"] .voto-variante')?.textContent,
       paragone: document.getElementById('paragone-voti').textContent })`);
     verifica('voti di ACSAI, Sapienza e area ICT, ognuno fra i suoi simili',
       JSON.stringify(votiMisti.voti) === JSON.stringify({
-        occupati: ['pochi-dati', '6', '8'], retribuzione: ['pochi-dati', '6', '8'],
-        'primo-lavoro': ['pochi-dati', '5', '9'], efficacia: ['pochi-dati', '6', '8'],
+        occupati: ['tutti-uguali', '6', '8'], retribuzione: ['0', '6', '8'],
+        'primo-lavoro': ['0', '5', '9'], efficacia: ['10', '6', '8'],
         'in-corso': ['10', '3', '2'], rifarebbero: ['1', '5', 'tutti-uguali'],
       }), JSON.stringify(votiMisti.voti));
-    // ACSAI non ha il voto sul lavoro (pochi dati), quindi nella sua cella
-    // c'e' solo «—» e niente «lavorano o studiano»: la scritta accompagna un
-    // voto. Il caso col voto e' in 9d (Economia a Roma Tre).
-    verifica('per il corso senza voto sul lavoro niente «lavorano o studiano»; i termini sono i 38 triennali ICT',
-      votiMisti.variante === undefined &&
+    // ACSAI ha i voti sul lavoro dai 15 intervistati (ne ha 22), quindi nella
+    // sua cella la scritta «lavorano o studiano» accompagna il voto, come
+    // per ogni triennale in un confronto misto.
+    verifica('per il corso con voto sul lavoro c\'e\' «lavorano o studiano»; i termini sono i 38 triennali ICT',
+      votiMisti.variante === 'per un corso: lavorano o studiano ancora' &&
       votiMisti.paragone.includes('Informatica e Tecnologie ICT') && votiMisti.paragone.includes('38 su quelle di studio'),
       `${votiMisti.variante} | ${votiMisti.paragone}`);
     verifica('la sintesi segue le nuove colonne: ACSAI 50,0%, Sapienza 63,9%, area 71,9%',
@@ -1519,10 +1519,12 @@ async function main() {
     await telefono.invia('Page.removeScriptToEvaluateOnNewDocument', { identifier: blocco.identifier });
 
     // --- 9d. Pochi dati: detto una volta per colonna, non in ogni riga ---
-    // Filosofia (L-5) a Roma Tre ha 24 intervistati sul lavoro e 38
-    // compilatori sullo studio: nessun voto. Archeologia ne ha 37 sul lavoro
-    // (niente voti di lavoro) ma voti sullo studio. Roma Tre intera ha tutto.
-    const POCHI = '?c=corso:70117:0580706200500002&c=corso:70117:0580706200100003&c=ateneo:70117';
+    // Un corso ha il voto da 15 rispondenti (SOGLIA_CORSI, 19 dic 2026). Scienze
+    // politiche (L-36) a Roma Tre ha 10 intervistati sul lavoro: niente voti di
+    // lavoro. Scienze della natura (L-32) ne ha 7 sul lavoro (niente voti di
+    // lavoro) e 39 sullo studio (voti, con l'avviso di cautela sotto i 40).
+    // Roma Tre intera ha tutto.
+    const POCHI = '?c=corso:70117:0580706203600003&c=corso:70117:0580706203200001&c=ateneo:70117';
     const leggiPochi = (s) => s.valuta(`(() => {
       const celle = (id) => [...document.querySelectorAll('#griglia-voti .voto[data-colonna="' + id + '"]')];
       const colonne = [...new Set([...document.querySelectorAll('#griglia-voti .voto[data-colonna]')].map((v) => v.dataset.colonna))];
@@ -1540,15 +1542,16 @@ async function main() {
     const aspettaCorsi = (s) => aspettaInPagina(s.valuta,
       `!document.querySelector('#griglia-voti [data-motivo="caricamento"]') && document.querySelectorAll('#griglia-voti .voto').length > 0`,
       'corsi caricati');
-    const RIGA_FILOSOFIA = 'Filosofia (L-5): niente voti, troppo poche risposte (24 sul lavoro, 38 sullo studio; ne servono 40).';
-    const RIGA_ARCHEOLOGIA = 'niente voti sulle domande di lavoro: troppo poche risposte (37; ne servono 40).';
+    const RIGA_POLITICHE = "Scienze politiche per il governo e l'amministrazione (L-36): niente voti sulle domande di lavoro: troppo poche risposte (10; ne servono 15).";
+    const RIGA_NATURA = 'niente voti sulle domande di lavoro: troppo poche risposte (7; ne servono 15). ' +
+      "Voti con poche risposte sulle domande di studio (39): sotto le 40 i numeri oscillano molto da un anno all'altro, prendili con cautela.";
     const pochiPc = await apriLink(POCHI);
     await aspettaCorsi(pochiPc);
     const pc = await leggiPochi(pochiPc);
     verifica('pochi dati su desktop: una riga per colonna in cima, nelle celle solo «—»',
-      pc.riquadro && pc.righe.length === 2 && pc.righe[0] === RIGA_FILOSOFIA &&
-      pc.righe[1].startsWith('Archeologia') && pc.righe[1].endsWith(RIGA_ARCHEOLOGIA) &&
-      JSON.stringify(pc.trattini) === '[6,4,0]' && pc.vecchie === 0 && pc.trattiniVisibili === 10 &&
+      pc.riquadro && pc.righe.length === 2 && pc.righe[0] === RIGA_POLITICHE &&
+      pc.righe[1].startsWith('Scienze della natura') && pc.righe[1].endsWith(RIGA_NATURA) &&
+      JSON.stringify(pc.trattini) === '[4,4,0]' && pc.vecchie === 0 && pc.trattiniVisibili === 8 &&
       pochiPc.erroriConsole.length === 0, JSON.stringify({ ...pc, errori: pochiPc.erroriConsole }));
     pochiPc.chiudi();
     // Un corso CON abbastanza intervistati (Economia e gestione aziendale a
@@ -1876,11 +1879,11 @@ async function main() {
     verifica('pochi dati sul telefono: le celle senza voto spariscono, le domande con un voto restano',
       tel.righe.length === 2 && tel.trattiniVisibili === 0 && tel.righeVuote === 0 && tel.righeVisibili === 6,
       JSON.stringify(tel));
-    await caricaSuTelefono('?c=corso:70117:0580706200500002');
+    await caricaSuTelefono('?c=corso:70117:0580706203600003');
     await aspettaCorsi(telefono);
     const solo = await leggiPochi(telefono);
-    verifica('sul telefono, con la sola Filosofia, restano la riga in cima e nessuna domanda',
-      JSON.stringify(solo.righe) === JSON.stringify([RIGA_FILOSOFIA]) && solo.righeVuote === 6 && solo.righeVisibili === 0 &&
+    verifica('sul telefono, con il solo corso di Scienze politiche, restano la riga in cima e le due domande di studio',
+      JSON.stringify(solo.righe) === JSON.stringify([RIGA_POLITICHE]) && solo.righeVuote === 4 && solo.righeVisibili === 2 &&
       telefono.erroriConsole.length === 0, JSON.stringify({ ...solo, errori: telefono.erroriConsole }));
     telefono.chiudi();
 

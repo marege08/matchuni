@@ -8,6 +8,7 @@ import {
   fraseVoto,
   quantile,
   SOGLIA_RISPONDENTI,
+  SOGLIA_CORSI,
   MIN_TERMINI,
 } from '../../frontend/public/js/voto.js';
 import { TERMINI_PARAGONE } from '../../frontend/public/js/termini-paragone.js';
@@ -39,6 +40,9 @@ ok(calcolaVoto({ ...base, valore: 15, rispondenti: 20 }).motivo === 'pochi-dati'
   'senza soglia, 20 rispondenti non bastano');
 ok(calcolaVoto({ ...base, valore: 15, rispondenti: 20, soglia: 15 }).voto === 7,
   'con la soglia delle magistrali (15), 20 rispondenti bastano');
+ok(SOGLIA_CORSI === 15 && SOGLIA_CORSI < SOGLIA_RISPONDENTI, 'un singolo corso ha il voto da 15 rispondenti, atenei e aree da 40');
+ok(calcolaVoto({ ...base, valore: 15, rispondenti: SOGLIA_CORSI, soglia: SOGLIA_CORSI }).voto === 7,
+  'a 15 rispondenti esatti un corso ha il voto');
 ok(calcolaVoto({ ...base, valore: 15, rispondenti: 14, soglia: 15 }).motivo === 'pochi-dati',
   'con la soglia a 15, 14 rispondenti non bastano');
 ok(pochi.motivo === 'pochi-dati' && pochi.rispondenti === 39, 'sotto i 40 rispondenti: niente voto', pochi);

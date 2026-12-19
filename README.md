@@ -21,7 +21,7 @@ fonte dei dati.
   un **voto da 0 a 10** che dice dove sta il valore rispetto ai suoi simili
   («meglio di 7 atenei su 10»), colorato a semaforo. Il voto non ha pesi
   nascosti (`js/voto.js`) e non compare quando non sarebbe onesto: campione
-  sotto i 40 rispondenti, pochi termini di paragone, valori quasi tutti uguali.
+  sotto i 15 rispondenti per un corso (40 per atenei e aree), pochi termini di paragone, valori quasi tutti uguali.
 - **Vista Pro**: i valori pubblicati, con la sintesi delle sei domande sopra
   la tabella. Le 115 domande sono cercabili e divise in undici gruppi, dal
   lavoro e dallo stipendio alla vita universitaria. I nomi brevi hanno il testo
@@ -34,8 +34,9 @@ fonte dei dati.
   dei confronti. Gli ancoraggi `#id` dei video restano validi. Il gruppo viene
   ricavato dai codici dei corsi: l'aggiornamento dell'elenco video non richiede
   di aggiungervi metadati. Un eventuale corso sconosciuto resta in «Altri corsi».
-- Per un corso con meno di 40 rispondenti il valore è segnato come **campione
-  piccolo**.
+- Un corso ha il voto da 15 rispondenti; fra 15 e 40 una riga sopra i voti avverte
+  che il campione è piccolo. Con meno di 40 rispondenti il valore è segnato come
+  **campione piccolo**.
 - Per l'occupazione scegli anche **quale definizione di «occupato»** usare —
   ampia o restrittiva. Sono le due definizioni ufficiali di AlmaLaurea, danno
   numeri diversi sulla stessa domanda, e il sito dice in chiaro cosa cambia.
